@@ -1,0 +1,1068 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2820 1860" width="2820" height="1860" font-family="Segoe UI, Inter, Arial, sans-serif">
+<defs>
+  <filter id="shadow" x="-3%" y="-3%" width="106%" height="108%">
+    <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+  </filter>
+</defs>
+<rect x="0" y="0" width="2820" height="1860" fill="#f8fafc"/>
+<rect x="0" y="0" width="2820" height="74" fill="#0f172a"/>
+<text x="48" y="34" fill="#ffffff" font-size="22" font-weight="700">LIBRIX — Complete Entity Relationship Diagram (Crow's Foot Notation)</text>
+<text x="48" y="57" fill="#94a3b8" font-size="13">Source of Truth: Live MySQL 8.0.46 Database `Library`  |  24 Entities  |  191 Columns  |  24 Primary Keys  |  35 Foreign Keys (3x 1:1, 32x 1:N) + App-Logic Links</text>
+<rect x="2350" y="1020" width="380" height="460" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" filter="url(#shadow)"/>
+<rect x="2350" y="1020" width="380" height="36" rx="10" fill="#1e293b"/>
+<rect x="2350" y="1046" width="380" height="10" fill="#1e293b"/>
+<text x="2366" y="1043" fill="#ffffff" font-size="14" font-weight="700">Diagram Legend &amp; Notation Key</text>
+<rect x="2366" y="1067" width="26" height="15" rx="3" fill="#fef3c7" stroke="#d97706"/><text x="2379" y="1078" text-anchor="middle" fill="#92400e" font-size="10" font-weight="700">PK</text>
+<text x="2402" y="1078" fill="#1e293b" font-size="12">Primary Key (AUTO_INCREMENT INT)</text>
+<rect x="2366" y="1091" width="26" height="15" rx="3" fill="#dbeafe" stroke="#2563eb"/><text x="2379" y="1102" text-anchor="middle" fill="#1e40af" font-size="10" font-weight="700">FK</text>
+<text x="2402" y="1102" fill="#1e293b" font-size="12">Foreign Key (Referential Integrity)</text>
+<rect x="2366" y="1115" width="26" height="15" rx="3" fill="#f3e8ff" stroke="#9333ea"/><text x="2379" y="1126" text-anchor="middle" fill="#6b21a8" font-size="10" font-weight="700">UK</text>
+<text x="2402" y="1126" fill="#1e293b" font-size="12">Unique Constraint Column</text>
+<text x="2379" y="1150" text-anchor="middle" fill="#dc2626" font-size="11" font-weight="700">*</text>
+<text x="2402" y="1150" fill="#1e293b" font-size="12">NOT NULL Constraint</text>
+<text x="2366" y="1182" fill="#0f172a" font-size="12" font-weight="700">Crow's Foot Cardinality Symbols:</text>
+<line x1="2370" y1="1202" x2="2445" y2="1202" stroke="#2563eb" stroke-width="2"/>
+<line x1="2438.0" y1="1196.0" x2="2438.0" y2="1208.0" stroke="#2563eb" stroke-width="2"/>
+<line x1="2432.0" y1="1196.0" x2="2432.0" y2="1208.0" stroke="#2563eb" stroke-width="2"/>
+<text x="2460" y="1206" fill="#334155" font-size="12">Mandatory One (||)</text>
+<line x1="2370" y1="1228" x2="2445" y2="1228" stroke="#2563eb" stroke-width="2"/>
+<line x1="2438.0" y1="1222.0" x2="2438.0" y2="1234.0" stroke="#2563eb" stroke-width="2"/>
+<circle cx="2430.0" cy="1228.0" r="4.0" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+<text x="2460" y="1232" fill="#334155" font-size="12">Optional One (o|)</text>
+<line x1="2370" y1="1254" x2="2445" y2="1254" stroke="#2563eb" stroke-width="2"/>
+<line x1="2432.0" y1="1254.0" x2="2445.0" y2="1261.0" stroke="#2563eb" stroke-width="2"/>
+<line x1="2432.0" y1="1254.0" x2="2445.0" y2="1247.0" stroke="#2563eb" stroke-width="2"/>
+<circle cx="2426.0" cy="1254.0" r="4.0" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+<text x="2460" y="1258" fill="#334155" font-size="12">Optional Many (o&lt;)</text>
+<line x1="2370" y1="1280" x2="2445" y2="1280" stroke="#64748b" stroke-width="2" stroke-dasharray="6,4"/>
+<line x1="2432.0" y1="1280.0" x2="2445.0" y2="1287.0" stroke="#64748b" stroke-width="2"/>
+<line x1="2432.0" y1="1280.0" x2="2445.0" y2="1273.0" stroke="#64748b" stroke-width="2"/>
+<circle cx="2426.0" cy="1280.0" r="4.0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+<text x="2460" y="1284" fill="#334155" font-size="12">Inferred App-Logic Link (No DB FK)</text>
+<text x="2366" y="1324" fill="#0f172a" font-size="12" font-weight="700">Logical Subject Modules:</text>
+<rect x="2366" y="1335" width="16" height="14" rx="3" fill="#1e3a8a"/>
+<text x="2390" y="1346" fill="#334155" font-size="12">Identity &amp; Governance</text>
+<rect x="2366" y="1357" width="16" height="14" rx="3" fill="#14532d"/>
+<text x="2390" y="1368" fill="#334155" font-size="12">Catalog &amp; Discovery</text>
+<rect x="2366" y="1379" width="16" height="14" rx="3" fill="#9a3412"/>
+<text x="2390" y="1390" fill="#334155" font-size="12">Circulation, Holds &amp; Fines</text>
+<rect x="2366" y="1401" width="16" height="14" rx="3" fill="#581c87"/>
+<text x="2390" y="1412" fill="#334155" font-size="12">StudyPath &amp; Reading Lists</text>
+<rect x="2366" y="1423" width="16" height="14" rx="3" fill="#155e75"/>
+<text x="2390" y="1434" fill="#334155" font-size="12">Smart Reading Room</text>
+<polyline points="620,184.0 540,184.0 540,204.0 410,204.0" fill="none" stroke="#1d4ed8" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="620,188.0 525,188.0 525,422.0 410,422.0" fill="none" stroke="#1d4ed8" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="620,192.0 510,192.0 510,580.0 410,580.0" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="620,196.0 495,196.0 495,818.0 410,818.0" fill="none" stroke="#475569" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="620,200.0 480,200.0 480,1036.0 410,1036.0" fill="none" stroke="#475569" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="620,204.0 465,204.0 465,1452.0 410,1452.0" fill="none" stroke="#0e7490" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="60,1194.0 28,1194.0 28,1432.0 60,1432.0" fill="none" stroke="#0891b2" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="620,208.0 450,208.0 450,508.0 620,508.0" fill="none" stroke="#7e22ce" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="620,488.0 565,488.0 565,712.0 620,712.0" fill="none" stroke="#7e22ce" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="970,204.0 1000,204.0 1000,896.0 970,896.0" fill="none" stroke="#c2410c" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="970,208.0 1014,208.0 1014,1160.0 970,1160.0" fill="none" stroke="#c2410c" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="970,212.0 1028,212.0 1028,1220.0 970,1220.0" fill="none" stroke="#9a3412" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="620,856.0 575,856.0 575,1140.0 620,1140.0" fill="none" stroke="#ea580c" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="970,180.0 1070,180.0 1070,264.0 1190,264.0" fill="none" stroke="#c2410c" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="970,184.0 1085,184.0 1085,284.0 1190,284.0" fill="none" stroke="#ea580c" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="970,188.0 1100,188.0 1100,364.0 1190,364.0" fill="none" stroke="#fb923c" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="1190,184.0 1145,184.0 1145,876.0 970,876.0" fill="none" stroke="#b91c1c" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="970,192.0 1115,192.0 1115,616.0 1190,616.0" fill="none" stroke="#d97706" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="970,196.0 1055,196.0 1055,908.0 1190,908.0" fill="none" stroke="#15803d" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="970,200.0 1042,200.0 1042,1100.0 1190,1100.0" fill="none" stroke="#7e22ce" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="1770,176.0 1650,176.0 1650,244.0 1550,244.0" fill="none" stroke="#c2410c" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="1770,596.0 1695,596.0 1695,224.0 1550,224.0" fill="none" stroke="#ea580c" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="1770,180.0 1635,180.0 1635,596.0 1550,596.0" fill="none" stroke="#d97706" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="1770,601.0 1710,601.0 1710,636.0 1550,636.0" fill="none" stroke="#f59e0b" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="1770,184.0 1620,184.0 1620,888.0 1550,888.0" fill="none" stroke="#15803d" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="1770,188.0 1605,188.0 1605,1140.0 1550,1140.0" fill="none" stroke="#7e22ce" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="1770,192.0 1590,192.0 1590,1325 1125,1325 1125,732.0 970,732.0" fill="none" stroke="#9333ea" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="2130,192.0 2180,192.0 2180,616.0 2130,616.0" fill="none" stroke="#16a34a" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="2130,198.0 2196,198.0 2196,888.0 2130,888.0" fill="none" stroke="#16a34a" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="2130,204.0 2212,204.0 2212,1080.0 2130,1080.0" fill="none" stroke="#7e22ce" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="2350,184.0 2250,184.0 2250,264.0 2130,264.0" fill="none" stroke="#15803d" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="2730,184.0 2755,184.0 2755,443.0 2730,443.0" fill="none" stroke="#15803d" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="795.0,140 795.0,96 2775,96 2775,563.0 2730,563.0" fill="none" stroke="#1d4ed8" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="2350,722.0 2260,722.0 2260,1060.0 2130,1060.0" fill="none" stroke="#7e22ce" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="2350,728.0 2275,728.0 2275,1355 1565,1355 1565,1120.0 1550,1120.0" fill="none" stroke="#9333ea" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="970,1384.0 1035,1384.0 1035,936.0 970,936.0" fill="none" stroke="#64748b" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="7,4"/>
+<line x1="613.0" y1="178.0" x2="613.0" y2="190.0" stroke="#1d4ed8" stroke-width="1.8"/>
+<line x1="607.0" y1="178.0" x2="607.0" y2="190.0" stroke="#1d4ed8" stroke-width="1.8"/>
+<line x1="417.0" y1="210.0" x2="417.0" y2="198.0" stroke="#1d4ed8" stroke-width="1.8"/>
+<circle cx="425.0" cy="204.0" r="4.0" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.8"/>
+<line x1="613.0" y1="182.0" x2="613.0" y2="194.0" stroke="#1d4ed8" stroke-width="1.8"/>
+<line x1="607.0" y1="182.0" x2="607.0" y2="194.0" stroke="#1d4ed8" stroke-width="1.8"/>
+<line x1="417.0" y1="428.0" x2="417.0" y2="416.0" stroke="#1d4ed8" stroke-width="1.8"/>
+<circle cx="425.0" cy="422.0" r="4.0" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.8"/>
+<line x1="613.0" y1="186.0" x2="613.0" y2="198.0" stroke="#2563eb" stroke-width="1.8"/>
+<line x1="607.0" y1="186.0" x2="607.0" y2="198.0" stroke="#2563eb" stroke-width="1.8"/>
+<line x1="423.0" y1="580.0" x2="410.0" y2="573.0" stroke="#2563eb" stroke-width="1.8"/>
+<line x1="423.0" y1="580.0" x2="410.0" y2="587.0" stroke="#2563eb" stroke-width="1.8"/>
+<circle cx="429.0" cy="580.0" r="4.0" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/>
+<line x1="613.0" y1="190.0" x2="613.0" y2="202.0" stroke="#475569" stroke-width="1.8"/>
+<circle cx="605.0" cy="196.0" r="4.0" fill="#ffffff" stroke="#475569" stroke-width="1.8"/>
+<line x1="423.0" y1="818.0" x2="410.0" y2="811.0" stroke="#475569" stroke-width="1.8"/>
+<line x1="423.0" y1="818.0" x2="410.0" y2="825.0" stroke="#475569" stroke-width="1.8"/>
+<circle cx="429.0" cy="818.0" r="4.0" fill="#ffffff" stroke="#475569" stroke-width="1.8"/>
+<line x1="613.0" y1="194.0" x2="613.0" y2="206.0" stroke="#475569" stroke-width="1.8"/>
+<circle cx="605.0" cy="200.0" r="4.0" fill="#ffffff" stroke="#475569" stroke-width="1.8"/>
+<line x1="423.0" y1="1036.0" x2="410.0" y2="1029.0" stroke="#475569" stroke-width="1.8"/>
+<line x1="423.0" y1="1036.0" x2="410.0" y2="1043.0" stroke="#475569" stroke-width="1.8"/>
+<circle cx="429.0" cy="1036.0" r="4.0" fill="#ffffff" stroke="#475569" stroke-width="1.8"/>
+<line x1="613.0" y1="198.0" x2="613.0" y2="210.0" stroke="#0e7490" stroke-width="1.8"/>
+<line x1="607.0" y1="198.0" x2="607.0" y2="210.0" stroke="#0e7490" stroke-width="1.8"/>
+<line x1="423.0" y1="1452.0" x2="410.0" y2="1445.0" stroke="#0e7490" stroke-width="1.8"/>
+<line x1="423.0" y1="1452.0" x2="410.0" y2="1459.0" stroke="#0e7490" stroke-width="1.8"/>
+<circle cx="429.0" cy="1452.0" r="4.0" fill="#ffffff" stroke="#0e7490" stroke-width="1.8"/>
+<line x1="53.0" y1="1188.0" x2="53.0" y2="1200.0" stroke="#0891b2" stroke-width="1.8"/>
+<line x1="47.0" y1="1188.0" x2="47.0" y2="1200.0" stroke="#0891b2" stroke-width="1.8"/>
+<line x1="47.0" y1="1432.0" x2="60.0" y2="1439.0" stroke="#0891b2" stroke-width="1.8"/>
+<line x1="47.0" y1="1432.0" x2="60.0" y2="1425.0" stroke="#0891b2" stroke-width="1.8"/>
+<circle cx="41.0" cy="1432.0" r="4.0" fill="#ffffff" stroke="#0891b2" stroke-width="1.8"/>
+<line x1="613.0" y1="202.0" x2="613.0" y2="214.0" stroke="#7e22ce" stroke-width="1.8"/>
+<line x1="607.0" y1="202.0" x2="607.0" y2="214.0" stroke="#7e22ce" stroke-width="1.8"/>
+<line x1="607.0" y1="508.0" x2="620.0" y2="515.0" stroke="#7e22ce" stroke-width="1.8"/>
+<line x1="607.0" y1="508.0" x2="620.0" y2="501.0" stroke="#7e22ce" stroke-width="1.8"/>
+<circle cx="601.0" cy="508.0" r="4.0" fill="#ffffff" stroke="#7e22ce" stroke-width="1.8"/>
+<line x1="613.0" y1="482.0" x2="613.0" y2="494.0" stroke="#7e22ce" stroke-width="1.8"/>
+<line x1="607.0" y1="482.0" x2="607.0" y2="494.0" stroke="#7e22ce" stroke-width="1.8"/>
+<line x1="607.0" y1="712.0" x2="620.0" y2="719.0" stroke="#7e22ce" stroke-width="1.8"/>
+<line x1="607.0" y1="712.0" x2="620.0" y2="705.0" stroke="#7e22ce" stroke-width="1.8"/>
+<circle cx="601.0" cy="712.0" r="4.0" fill="#ffffff" stroke="#7e22ce" stroke-width="1.8"/>
+<line x1="977.0" y1="210.0" x2="977.0" y2="198.0" stroke="#c2410c" stroke-width="1.8"/>
+<line x1="983.0" y1="210.0" x2="983.0" y2="198.0" stroke="#c2410c" stroke-width="1.8"/>
+<line x1="983.0" y1="896.0" x2="970.0" y2="889.0" stroke="#c2410c" stroke-width="1.8"/>
+<line x1="983.0" y1="896.0" x2="970.0" y2="903.0" stroke="#c2410c" stroke-width="1.8"/>
+<circle cx="989.0" cy="896.0" r="4.0" fill="#ffffff" stroke="#c2410c" stroke-width="1.8"/>
+<line x1="977.0" y1="214.0" x2="977.0" y2="202.0" stroke="#c2410c" stroke-width="1.8"/>
+<line x1="983.0" y1="214.0" x2="983.0" y2="202.0" stroke="#c2410c" stroke-width="1.8"/>
+<line x1="983.0" y1="1160.0" x2="970.0" y2="1153.0" stroke="#c2410c" stroke-width="1.8"/>
+<line x1="983.0" y1="1160.0" x2="970.0" y2="1167.0" stroke="#c2410c" stroke-width="1.8"/>
+<circle cx="989.0" cy="1160.0" r="4.0" fill="#ffffff" stroke="#c2410c" stroke-width="1.8"/>
+<line x1="977.0" y1="218.0" x2="977.0" y2="206.0" stroke="#9a3412" stroke-width="1.8"/>
+<line x1="983.0" y1="218.0" x2="983.0" y2="206.0" stroke="#9a3412" stroke-width="1.8"/>
+<line x1="983.0" y1="1220.0" x2="970.0" y2="1213.0" stroke="#9a3412" stroke-width="1.8"/>
+<line x1="983.0" y1="1220.0" x2="970.0" y2="1227.0" stroke="#9a3412" stroke-width="1.8"/>
+<circle cx="989.0" cy="1220.0" r="4.0" fill="#ffffff" stroke="#9a3412" stroke-width="1.8"/>
+<line x1="613.0" y1="850.0" x2="613.0" y2="862.0" stroke="#ea580c" stroke-width="1.8"/>
+<line x1="607.0" y1="850.0" x2="607.0" y2="862.0" stroke="#ea580c" stroke-width="1.8"/>
+<line x1="607.0" y1="1140.0" x2="620.0" y2="1147.0" stroke="#ea580c" stroke-width="1.8"/>
+<line x1="607.0" y1="1140.0" x2="620.0" y2="1133.0" stroke="#ea580c" stroke-width="1.8"/>
+<circle cx="601.0" cy="1140.0" r="4.0" fill="#ffffff" stroke="#ea580c" stroke-width="1.8"/>
+<line x1="977.0" y1="186.0" x2="977.0" y2="174.0" stroke="#c2410c" stroke-width="1.8"/>
+<line x1="983.0" y1="186.0" x2="983.0" y2="174.0" stroke="#c2410c" stroke-width="1.8"/>
+<line x1="1177.0" y1="264.0" x2="1190.0" y2="271.0" stroke="#c2410c" stroke-width="1.8"/>
+<line x1="1177.0" y1="264.0" x2="1190.0" y2="257.0" stroke="#c2410c" stroke-width="1.8"/>
+<circle cx="1171.0" cy="264.0" r="4.0" fill="#ffffff" stroke="#c2410c" stroke-width="1.8"/>
+<line x1="977.0" y1="190.0" x2="977.0" y2="178.0" stroke="#ea580c" stroke-width="1.8"/>
+<line x1="983.0" y1="190.0" x2="983.0" y2="178.0" stroke="#ea580c" stroke-width="1.8"/>
+<line x1="1177.0" y1="284.0" x2="1190.0" y2="291.0" stroke="#ea580c" stroke-width="1.8"/>
+<line x1="1177.0" y1="284.0" x2="1190.0" y2="277.0" stroke="#ea580c" stroke-width="1.8"/>
+<circle cx="1171.0" cy="284.0" r="4.0" fill="#ffffff" stroke="#ea580c" stroke-width="1.8"/>
+<line x1="977.0" y1="194.0" x2="977.0" y2="182.0" stroke="#fb923c" stroke-width="1.8"/>
+<circle cx="985.0" cy="188.0" r="4.0" fill="#ffffff" stroke="#fb923c" stroke-width="1.8"/>
+<line x1="1177.0" y1="364.0" x2="1190.0" y2="371.0" stroke="#fb923c" stroke-width="1.8"/>
+<line x1="1177.0" y1="364.0" x2="1190.0" y2="357.0" stroke="#fb923c" stroke-width="1.8"/>
+<circle cx="1171.0" cy="364.0" r="4.0" fill="#ffffff" stroke="#fb923c" stroke-width="1.8"/>
+<line x1="1183.0" y1="178.0" x2="1183.0" y2="190.0" stroke="#b91c1c" stroke-width="1.8"/>
+<line x1="1177.0" y1="178.0" x2="1177.0" y2="190.0" stroke="#b91c1c" stroke-width="1.8"/>
+<line x1="977.0" y1="882.0" x2="977.0" y2="870.0" stroke="#b91c1c" stroke-width="1.8"/>
+<circle cx="985.0" cy="876.0" r="4.0" fill="#ffffff" stroke="#b91c1c" stroke-width="1.8"/>
+<line x1="977.0" y1="198.0" x2="977.0" y2="186.0" stroke="#d97706" stroke-width="1.8"/>
+<line x1="983.0" y1="198.0" x2="983.0" y2="186.0" stroke="#d97706" stroke-width="1.8"/>
+<line x1="1177.0" y1="616.0" x2="1190.0" y2="623.0" stroke="#d97706" stroke-width="1.8"/>
+<line x1="1177.0" y1="616.0" x2="1190.0" y2="609.0" stroke="#d97706" stroke-width="1.8"/>
+<circle cx="1171.0" cy="616.0" r="4.0" fill="#ffffff" stroke="#d97706" stroke-width="1.8"/>
+<line x1="977.0" y1="202.0" x2="977.0" y2="190.0" stroke="#15803d" stroke-width="1.8"/>
+<line x1="983.0" y1="202.0" x2="983.0" y2="190.0" stroke="#15803d" stroke-width="1.8"/>
+<line x1="1177.0" y1="908.0" x2="1190.0" y2="915.0" stroke="#15803d" stroke-width="1.8"/>
+<line x1="1177.0" y1="908.0" x2="1190.0" y2="901.0" stroke="#15803d" stroke-width="1.8"/>
+<circle cx="1171.0" cy="908.0" r="4.0" fill="#ffffff" stroke="#15803d" stroke-width="1.8"/>
+<line x1="977.0" y1="206.0" x2="977.0" y2="194.0" stroke="#7e22ce" stroke-width="1.8"/>
+<line x1="983.0" y1="206.0" x2="983.0" y2="194.0" stroke="#7e22ce" stroke-width="1.8"/>
+<line x1="1177.0" y1="1100.0" x2="1190.0" y2="1107.0" stroke="#7e22ce" stroke-width="1.8"/>
+<line x1="1177.0" y1="1100.0" x2="1190.0" y2="1093.0" stroke="#7e22ce" stroke-width="1.8"/>
+<circle cx="1171.0" cy="1100.0" r="4.0" fill="#ffffff" stroke="#7e22ce" stroke-width="1.8"/>
+<line x1="1763.0" y1="170.0" x2="1763.0" y2="182.0" stroke="#c2410c" stroke-width="1.8"/>
+<line x1="1757.0" y1="170.0" x2="1757.0" y2="182.0" stroke="#c2410c" stroke-width="1.8"/>
+<line x1="1563.0" y1="244.0" x2="1550.0" y2="237.0" stroke="#c2410c" stroke-width="1.8"/>
+<line x1="1563.0" y1="244.0" x2="1550.0" y2="251.0" stroke="#c2410c" stroke-width="1.8"/>
+<circle cx="1569.0" cy="244.0" r="4.0" fill="#ffffff" stroke="#c2410c" stroke-width="1.8"/>
+<line x1="1763.0" y1="590.0" x2="1763.0" y2="602.0" stroke="#ea580c" stroke-width="1.8"/>
+<line x1="1757.0" y1="590.0" x2="1757.0" y2="602.0" stroke="#ea580c" stroke-width="1.8"/>
+<line x1="1563.0" y1="224.0" x2="1550.0" y2="217.0" stroke="#ea580c" stroke-width="1.8"/>
+<line x1="1563.0" y1="224.0" x2="1550.0" y2="231.0" stroke="#ea580c" stroke-width="1.8"/>
+<circle cx="1569.0" cy="224.0" r="4.0" fill="#ffffff" stroke="#ea580c" stroke-width="1.8"/>
+<line x1="1763.0" y1="174.0" x2="1763.0" y2="186.0" stroke="#d97706" stroke-width="1.8"/>
+<line x1="1757.0" y1="174.0" x2="1757.0" y2="186.0" stroke="#d97706" stroke-width="1.8"/>
+<line x1="1563.0" y1="596.0" x2="1550.0" y2="589.0" stroke="#d97706" stroke-width="1.8"/>
+<line x1="1563.0" y1="596.0" x2="1550.0" y2="603.0" stroke="#d97706" stroke-width="1.8"/>
+<circle cx="1569.0" cy="596.0" r="4.0" fill="#ffffff" stroke="#d97706" stroke-width="1.8"/>
+<line x1="1763.0" y1="595.0" x2="1763.0" y2="607.0" stroke="#f59e0b" stroke-width="1.8"/>
+<circle cx="1755.0" cy="601.0" r="4.0" fill="#ffffff" stroke="#f59e0b" stroke-width="1.8"/>
+<line x1="1563.0" y1="636.0" x2="1550.0" y2="629.0" stroke="#f59e0b" stroke-width="1.8"/>
+<line x1="1563.0" y1="636.0" x2="1550.0" y2="643.0" stroke="#f59e0b" stroke-width="1.8"/>
+<circle cx="1569.0" cy="636.0" r="4.0" fill="#ffffff" stroke="#f59e0b" stroke-width="1.8"/>
+<line x1="1763.0" y1="178.0" x2="1763.0" y2="190.0" stroke="#15803d" stroke-width="1.8"/>
+<line x1="1757.0" y1="178.0" x2="1757.0" y2="190.0" stroke="#15803d" stroke-width="1.8"/>
+<line x1="1563.0" y1="888.0" x2="1550.0" y2="881.0" stroke="#15803d" stroke-width="1.8"/>
+<line x1="1563.0" y1="888.0" x2="1550.0" y2="895.0" stroke="#15803d" stroke-width="1.8"/>
+<circle cx="1569.0" cy="888.0" r="4.0" fill="#ffffff" stroke="#15803d" stroke-width="1.8"/>
+<line x1="1763.0" y1="182.0" x2="1763.0" y2="194.0" stroke="#7e22ce" stroke-width="1.8"/>
+<line x1="1757.0" y1="182.0" x2="1757.0" y2="194.0" stroke="#7e22ce" stroke-width="1.8"/>
+<line x1="1563.0" y1="1140.0" x2="1550.0" y2="1133.0" stroke="#7e22ce" stroke-width="1.8"/>
+<line x1="1563.0" y1="1140.0" x2="1550.0" y2="1147.0" stroke="#7e22ce" stroke-width="1.8"/>
+<circle cx="1569.0" cy="1140.0" r="4.0" fill="#ffffff" stroke="#7e22ce" stroke-width="1.8"/>
+<line x1="1763.0" y1="186.0" x2="1763.0" y2="198.0" stroke="#9333ea" stroke-width="1.8"/>
+<line x1="1757.0" y1="186.0" x2="1757.0" y2="198.0" stroke="#9333ea" stroke-width="1.8"/>
+<line x1="983.0" y1="732.0" x2="970.0" y2="725.0" stroke="#9333ea" stroke-width="1.8"/>
+<line x1="983.0" y1="732.0" x2="970.0" y2="739.0" stroke="#9333ea" stroke-width="1.8"/>
+<circle cx="989.0" cy="732.0" r="4.0" fill="#ffffff" stroke="#9333ea" stroke-width="1.8"/>
+<line x1="2137.0" y1="198.0" x2="2137.0" y2="186.0" stroke="#16a34a" stroke-width="1.8"/>
+<line x1="2143.0" y1="198.0" x2="2143.0" y2="186.0" stroke="#16a34a" stroke-width="1.8"/>
+<line x1="2143.0" y1="616.0" x2="2130.0" y2="609.0" stroke="#16a34a" stroke-width="1.8"/>
+<line x1="2143.0" y1="616.0" x2="2130.0" y2="623.0" stroke="#16a34a" stroke-width="1.8"/>
+<circle cx="2149.0" cy="616.0" r="4.0" fill="#ffffff" stroke="#16a34a" stroke-width="1.8"/>
+<line x1="2137.0" y1="204.0" x2="2137.0" y2="192.0" stroke="#16a34a" stroke-width="1.8"/>
+<line x1="2143.0" y1="204.0" x2="2143.0" y2="192.0" stroke="#16a34a" stroke-width="1.8"/>
+<line x1="2143.0" y1="888.0" x2="2130.0" y2="881.0" stroke="#16a34a" stroke-width="1.8"/>
+<line x1="2143.0" y1="888.0" x2="2130.0" y2="895.0" stroke="#16a34a" stroke-width="1.8"/>
+<circle cx="2149.0" cy="888.0" r="4.0" fill="#ffffff" stroke="#16a34a" stroke-width="1.8"/>
+<line x1="2137.0" y1="210.0" x2="2137.0" y2="198.0" stroke="#7e22ce" stroke-width="1.8"/>
+<line x1="2143.0" y1="210.0" x2="2143.0" y2="198.0" stroke="#7e22ce" stroke-width="1.8"/>
+<line x1="2143.0" y1="1080.0" x2="2130.0" y2="1073.0" stroke="#7e22ce" stroke-width="1.8"/>
+<line x1="2143.0" y1="1080.0" x2="2130.0" y2="1087.0" stroke="#7e22ce" stroke-width="1.8"/>
+<circle cx="2149.0" cy="1080.0" r="4.0" fill="#ffffff" stroke="#7e22ce" stroke-width="1.8"/>
+<line x1="2343.0" y1="178.0" x2="2343.0" y2="190.0" stroke="#15803d" stroke-width="1.8"/>
+<line x1="2337.0" y1="178.0" x2="2337.0" y2="190.0" stroke="#15803d" stroke-width="1.8"/>
+<line x1="2143.0" y1="264.0" x2="2130.0" y2="257.0" stroke="#15803d" stroke-width="1.8"/>
+<line x1="2143.0" y1="264.0" x2="2130.0" y2="271.0" stroke="#15803d" stroke-width="1.8"/>
+<circle cx="2149.0" cy="264.0" r="4.0" fill="#ffffff" stroke="#15803d" stroke-width="1.8"/>
+<line x1="2737.0" y1="190.0" x2="2737.0" y2="178.0" stroke="#15803d" stroke-width="1.8"/>
+<line x1="2743.0" y1="190.0" x2="2743.0" y2="178.0" stroke="#15803d" stroke-width="1.8"/>
+<line x1="2743.0" y1="443.0" x2="2730.0" y2="436.0" stroke="#15803d" stroke-width="1.8"/>
+<line x1="2743.0" y1="443.0" x2="2730.0" y2="450.0" stroke="#15803d" stroke-width="1.8"/>
+<circle cx="2749.0" cy="443.0" r="4.0" fill="#ffffff" stroke="#15803d" stroke-width="1.8"/>
+<line x1="801.0" y1="133.0" x2="789.0" y2="133.0" stroke="#1d4ed8" stroke-width="1.8"/>
+<line x1="801.0" y1="127.0" x2="789.0" y2="127.0" stroke="#1d4ed8" stroke-width="1.8"/>
+<line x1="2743.0" y1="563.0" x2="2730.0" y2="556.0" stroke="#1d4ed8" stroke-width="1.8"/>
+<line x1="2743.0" y1="563.0" x2="2730.0" y2="570.0" stroke="#1d4ed8" stroke-width="1.8"/>
+<circle cx="2749.0" cy="563.0" r="4.0" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.8"/>
+<line x1="2343.0" y1="716.0" x2="2343.0" y2="728.0" stroke="#7e22ce" stroke-width="1.8"/>
+<line x1="2337.0" y1="716.0" x2="2337.0" y2="728.0" stroke="#7e22ce" stroke-width="1.8"/>
+<line x1="2143.0" y1="1060.0" x2="2130.0" y2="1053.0" stroke="#7e22ce" stroke-width="1.8"/>
+<line x1="2143.0" y1="1060.0" x2="2130.0" y2="1067.0" stroke="#7e22ce" stroke-width="1.8"/>
+<circle cx="2149.0" cy="1060.0" r="4.0" fill="#ffffff" stroke="#7e22ce" stroke-width="1.8"/>
+<line x1="2343.0" y1="722.0" x2="2343.0" y2="734.0" stroke="#9333ea" stroke-width="1.8"/>
+<line x1="2337.0" y1="722.0" x2="2337.0" y2="734.0" stroke="#9333ea" stroke-width="1.8"/>
+<line x1="1563.0" y1="1120.0" x2="1550.0" y2="1113.0" stroke="#9333ea" stroke-width="1.8"/>
+<line x1="1563.0" y1="1120.0" x2="1550.0" y2="1127.0" stroke="#9333ea" stroke-width="1.8"/>
+<circle cx="1569.0" cy="1120.0" r="4.0" fill="#ffffff" stroke="#9333ea" stroke-width="1.8"/>
+<line x1="977.0" y1="1390.0" x2="977.0" y2="1378.0" stroke="#64748b" stroke-width="1.8"/>
+<line x1="983.0" y1="1390.0" x2="983.0" y2="1378.0" stroke="#64748b" stroke-width="1.8"/>
+<line x1="983.0" y1="936.0" x2="970.0" y2="929.0" stroke="#64748b" stroke-width="1.8"/>
+<line x1="983.0" y1="936.0" x2="970.0" y2="943.0" stroke="#64748b" stroke-width="1.8"/>
+<circle cx="989.0" cy="936.0" r="4.0" fill="#ffffff" stroke="#64748b" stroke-width="1.8"/>
+<rect x="60" y="140" width="350" height="184" rx="8" fill="#ffffff" stroke="#93c5fd" stroke-width="1.5" filter="url(#shadow)"/>
+<rect x="60" y="140" width="350" height="34" rx="8" fill="#1e3a8a"/>
+<rect x="60" y="166" width="350" height="8" fill="#1e3a8a"/>
+<text x="72" y="162" fill="#ffffff" font-size="13.5" font-weight="700">students</text>
+<text x="400" y="161" text-anchor="end" fill="#cbd5e1" font-size="10">7 cols</text>
+<rect x="61" y="174" width="348" height="20" fill="#fffbeb"/>
+<rect x="68" y="177" width="22" height="14" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="0.8"/>
+<text x="79" y="187.5" text-anchor="middle" fill="#92400e" font-size="9" font-weight="700">PK</text>
+<text x="96" y="188" fill="#92400e" font-size="11.5" font-weight="700">id<tspan fill="#dc2626">*</tspan></text>
+<text x="402" y="188" text-anchor="end" fill="#64748b" font-size="10.5">int</text>
+<rect x="61" y="194" width="348" height="20" fill="#f8fafc"/>
+<rect x="61" y="194" width="348" height="20" fill="#eff6ff"/>
+<rect x="68" y="197" width="22" height="14" rx="3" fill="#dbeafe" stroke="#2563eb" stroke-width="0.8"/>
+<text x="79" y="207.5" text-anchor="middle" fill="#1e40af" font-size="9" font-weight="700">FK</text>
+<text x="96" y="208" fill="#1e40af" font-size="11.5" font-weight="700">user_id<tspan fill="#dc2626">*</tspan></text>
+<text x="402" y="208" text-anchor="end" fill="#64748b" font-size="10.5">int</text>
+<rect x="68" y="217" width="22" height="14" rx="3" fill="#f3e8ff" stroke="#9333ea" stroke-width="0.8"/>
+<text x="79" y="227.5" text-anchor="middle" fill="#6b21a8" font-size="9" font-weight="700">UK</text>
+<text x="96" y="228" fill="#0f172a" font-size="11.5" font-weight="500">admission_no<tspan fill="#dc2626">*</tspan></text>
+<text x="402" y="228" text-anchor="end" fill="#64748b" font-size="10.5">varchar(50)</text>
+<rect x="61" y="234" width="348" height="20" fill="#f8fafc"/>
+<text x="96" y="248" fill="#0f172a" font-size="11.5" font-weight="500">department<tspan fill="#dc2626">*</tspan></text>
+<text x="402" y="248" text-anchor="end" fill="#64748b" font-size="10.5">varchar(100)</text>
+<text x="96" y="268" fill="#0f172a" font-size="11.5" font-weight="500">semester<tspan fill="#dc2626">*</tspan></text>
+<text x="402" y="268" text-anchor="end" fill="#64748b" font-size="10.5">int</text>
+<rect x="61" y="274" width="348" height="20" fill="#f8fafc"/>
+<text x="96" y="288" fill="#0f172a" font-size="11.5" font-weight="500">max_borrow_limit<tspan fill="#dc2626">*</tspan></text>
+<text x="402" y="288" text-anchor="end" fill="#64748b" font-size="10.5">int</text>
+<rect x="68" y="297" width="22" height="14" rx="3" fill="#f3e8ff" stroke="#9333ea" stroke-width="0.8"/>
+<text x="79" y="307.5" text-anchor="middle" fill="#6b21a8" font-size="9" font-weight="700">UK</text>
+<text x="96" y="308" fill="#0f172a" font-size="11.5" font-weight="500">qr_token<tspan fill="#dc2626">*</tspan></text>
+<text x="402" y="308" text-anchor="end" fill="#64748b" font-size="10.5">varchar(64)</text>
+<rect x="60" y="358" width="350" height="124" rx="8" fill="#ffffff" stroke="#93c5fd" stroke-width="1.5" filter="url(#shadow)"/>
+<rect x="60" y="358" width="350" height="34" rx="8" fill="#1e3a8a"/>
+<rect x="60" y="384" width="350" height="8" fill="#1e3a8a"/>
+<text x="72" y="380" fill="#ffffff" font-size="13.5" font-weight="700">librarians</text>
+<text x="400" y="379" text-anchor="end" fill="#cbd5e1" font-size="10">4 cols</text>
+<rect x="61" y="392" width="348" height="20" fill="#fffbeb"/>
+<rect x="68" y="395" width="22" height="14" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="0.8"/>
+<text x="79" y="405.5" text-anchor="middle" fill="#92400e" font-size="9" font-weight="700">PK</text>
+<text x="96" y="406" fill="#92400e" font-size="11.5" font-weight="700">id<tspan fill="#dc2626">*</tspan></text>
+<text x="402" y="406" text-anchor="end" fill="#64748b" font-size="10.5">int</text>
+<rect x="61" y="412" width="348" height="20" fill="#f8fafc"/>
+<rect x="61" y="412" width="348" height="20" fill="#eff6ff"/>
+<rect x="68" y="415" width="22" height="14" rx="3" fill="#dbeafe" stroke="#2563eb" stroke-width="0.8"/>
+<text x="79" y="425.5" text-anchor="middle" fill="#1e40af" font-size="9" font-weight="700">FK</text>
+<text x="96" y="426" fill="#1e40af" font-size="11.5" font-weight="700">user_id<tspan fill="#dc2626">*</tspan></text>
+<text x="402" y="426" text-anchor="end" fill="#64748b" font-size="10.5">int</text>
+<rect x="68" y="435" width="22" height="14" rx="3" fill="#f3e8ff" stroke="#9333ea" stroke-width="0.8"/>
+<text x="79" y="445.5" text-anchor="middle" fill="#6b21a8" font-size="9" font-weight="700">UK</text>
+<text x="96" y="446" fill="#0f172a" font-size="11.5" font-weight="500">employee_code<tspan fill="#dc2626">*</tspan></text>
+<text x="402" y="446" text-anchor="end" fill="#64748b" font-size="10.5">varchar(50)</text>
+<rect x="61" y="452" width="348" height="20" fill="#f8fafc"/>
+<text x="96" y="466" fill="#0f172a" font-size="11.5" font-weight="500">designation<tspan fill="#dc2626">*</tspan></text>
+<text x="402" y="466" text-anchor="end" fill="#64748b" font-size="10.5">varchar(100)</text>
+<rect x="60" y="516" width="350" height="204" rx="8" fill="#ffffff" stroke="#93c5fd" stroke-width="1.5" filter="url(#shadow)"/>
+<rect x="60" y="516" width="350" height="34" rx="8" fill="#1e3a8a"/>
+<rect x="60" y="542" width="350" height="8" fill="#1e3a8a"/>
+<text x="72" y="538" fill="#ffffff" font-size="13.5" font-weight="700">notifications</text>
+<text x="400" y="537" text-anchor="end" fill="#cbd5e1" font-size="10">8 cols</text>
+<rect x="61" y="550" width="348" height="20" fill="#fffbeb"/>
+<rect x="68" y="553" width="22" height="14" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="0.8"/>
+<text x="79" y="563.5" text-anchor="middle" fill="#92400e" font-size="9" font-weight="700">PK</text>
+<text x="96" y="564" fill="#92400e" font-size="11.5" font-weight="700">id<tspan fill="#dc2626">*</tspan></text>
+<text x="402" y="564" text-anchor="end" fill="#64748b" font-size="10.5">int</text>
+<rect x="61" y="570" width="348" height="20" fill="#f8fafc"/>
+<rect x="61" y="570" width="348" height="20" fill="#eff6ff"/>
+<rect x="68" y="573" width="22" height="14" rx="3" fill="#dbeafe" stroke="#2563eb" stroke-width="0.8"/>
+<text x="79" y="583.5" text-anchor="middle" fill="#1e40af" font-size="9" font-weight="700">FK</text>
+<text x="96" y="584" fill="#1e40af" font-size="11.5" font-weight="700">user_id<tspan fill="#dc2626">*</tspan></text>
+<text x="402" y="584" text-anchor="end" fill="#64748b" font-size="10.5">int</text>
+<text x="96" y="604" fill="#0f172a" font-size="11.5" font-weight="500">title<tspan fill="#dc2626">*</tspan></text>
+<text x="402" y="604" text-anchor="end" fill="#64748b" font-size="10.5">varchar(200)</text>
+<rect x="61" y="610" width="348" height="20" fill="#f8fafc"/>
+<text x="96" y="624" fill="#0f172a" font-size="11.5" font-weight="500">message<tspan fill="#dc2626">*</tspan></text>
+<text x="402" y="624" text-anchor="end" fill="#64748b" font-size="10.5">text</text>
+<text x="96" y="644" fill="#0f172a" font-size="11.5" font-weight="500">type<tspan fill="#dc2626">*</tspan></text>
+<text x="402" y="644" text-anchor="end" fill="#64748b" font-size="10.5">enum(&#x27;due_reminder&#x27;,..</text>
+<rect x="61" y="650" width="348" height="20" fill="#f8fafc"/>
+<text x="96" y="664" fill="#0f172a" font-size="11.5" font-weight="500">is_read<tspan fill="#dc2626">*</tspan></text>
+<text x="402" y="664" text-anchor="end" fill="#64748b" font-size="10.5">tinyint(1)</text>
+<text x="96" y="684" fill="#0f172a" font-size="11.5" font-weight="500">link<tspan fill="#dc2626"></tspan></text>
+<text x="402" y="684" text-anchor="end" fill="#64748b" font-size="10.5">varchar(255)</text>
+<rect x="61" y="690" width="348" height="20" fill="#f8fafc"/>
+<text x="96" y="704" fill="#0f172a" font-size="11.5" font-weight="500">created_at<tspan fill="#dc2626"></tspan></text>
+<text x="402" y="704" text-anchor="end" fill="#64748b" font-size="10.5">timestamp</text>
+<rect x="60" y="754" width="350" height="184" rx="8" fill="#ffffff" stroke="#93c5fd" stroke-width="1.5" filter="url(#shadow)"/>
+<rect x="60" y="754" width="350" height="34" rx="8" fill="#1e3a8a"/>
+<rect x="60" y="780" width="350" height="8" fill="#1e3a8a"/>
+<text x="72" y="776" fill="#ffffff" font-size="13.5" font-weight="700">activity_logs</text>
+<text x="400" y="775" text-anchor="end" fill="#cbd5e1" font-size="10">7 cols</text>
+<rect x="61" y="788" width="348" height="20" fill="#fffbeb"/>
+<rect x="68" y="791" width="22" height="14" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="0.8"/>
+<text x="79" y="801.5" text-anchor="middle" fill="#92400e" font-size="9" font-weight="700">PK</text>
+<text x="96" y="802" fill="#92400e" font-size="11.5" font-weight="700">id<tspan fill="#dc2626">*</tspan></text>
+<text x="402" y="802" text-anchor="end" fill="#64748b" font-size="10.5">int</text>
+<rect x="61" y="808" width="348" height="20" fill="#f8fafc"/>
+<rect x="61" y="808" width="348" height="20" fill="#eff6ff"/>
+<rect x="68" y="811" width="22" height="14" rx="3" fill="#dbeafe" stroke="#2563eb" stroke-width="0.8"/>
+<text x="79" y="821.5" text-anchor="middle" fill="#1e40af" font-size="9" font-weight="700">FK</text>
+<text x="96" y="822" fill="#1e40af" font-size="11.5" font-weight="700">user_id<tspan fill="#dc2626"></tspan></text>
+<text x="402" y="822" text-anchor="end" fill="#64748b" font-size="10.5">int</text>
+<text x="96" y="842" fill="#0f172a" font-size="11.5" font-weight="500">action<tspan fill="#dc2626">*</tspan></text>
+<text x="402" y="842" text-anchor="end" fill="#64748b" font-size="10.5">varchar(100)</text>
+<rect x="61" y="848" width="348" height="20" fill="#f8fafc"/>
+<text x="96" y="862" fill="#0f172a" font-size="11.5" font-weight="500">module<tspan fill="#dc2626">*</tspan></text>
+<text x="402" y="862" text-anchor="end" fill="#64748b" font-size="10.5">varchar(50)</text>
+<text x="96" y="882" fill="#0f172a" font-size="11.5" font-weight="500">details<tspan fill="#dc2626"></tspan></text>
+<text x="402" y="882" text-anchor="end" fill="#64748b" font-size="10.5">text</text>
+<rect x="61" y="888" width="348" height="20" fill="#f8fafc"/>
+<text x="96" y="902" fill="#0f172a" font-size="11.5" font-weight="500">ip_address<tspan fill="#dc2626"></tspan></text>
+<text x="402" y="902" text-anchor="end" fill="#64748b" font-size="10.5">varchar(45)</text>
+<text x="96" y="922" fill="#0f172a" font-size="11.5" font-weight="500">created_at<tspan fill="#dc2626"></tspan></text>
+<text x="402" y="922" text-anchor="end" fill="#64748b" font-size="10.5">timestamp</text>
+<rect x="60" y="972" width="350" height="144" rx="8" fill="#ffffff" stroke="#86efac" stroke-width="1.5" filter="url(#shadow)"/>
+<rect x="60" y="972" width="350" height="34" rx="8" fill="#14532d"/>
+<rect x="60" y="998" width="350" height="8" fill="#14532d"/>
+<text x="72" y="994" fill="#ffffff" font-size="13.5" font-weight="700">catalog_searches</text>
+<text x="400" y="993" text-anchor="end" fill="#cbd5e1" font-size="10">5 cols</text>
+<rect x="61" y="1006" width="348" height="20" fill="#fffbeb"/>
+<rect x="68" y="1009" width="22" height="14" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="0.8"/>
+<text x="79" y="1019.5" text-anchor="middle" fill="#92400e" font-size="9" font-weight="700">PK</text>
+<text x="96" y="1020" fill="#92400e" font-size="11.5" font-weight="700">id<tspan fill="#dc2626">*</tspan></text>
+<text x="402" y="1020" text-anchor="end" fill="#64748b" font-size="10.5">int</text>
+<rect x="61" y="1026" width="348" height="20" fill="#f8fafc"/>
+<rect x="61" y="1026" width="348" height="20" fill="#eff6ff"/>
+<rect x="68" y="1029" width="22" height="14" rx="3" fill="#dbeafe" stroke="#2563eb" stroke-width="0.8"/>
+<text x="79" y="1039.5" text-anchor="middle" fill="#1e40af" font-size="9" font-weight="700">FK</text>
+<text x="96" y="1040" fill="#1e40af" font-size="11.5" font-weight="700">user_id<tspan fill="#dc2626"></tspan></text>
+<text x="402" y="1040" text-anchor="end" fill="#64748b" font-size="10.5">int</text>
+<text x="96" y="1060" fill="#0f172a" font-size="11.5" font-weight="500">search_query<tspan fill="#dc2626">*</tspan></text>
+<text x="402" y="1060" text-anchor="end" fill="#64748b" font-size="10.5">varchar(255)</text>
+<rect x="61" y="1066" width="348" height="20" fill="#f8fafc"/>
+<text x="96" y="1080" fill="#0f172a" font-size="11.5" font-weight="500">result_count<tspan fill="#dc2626">*</tspan></text>
+<text x="402" y="1080" text-anchor="end" fill="#64748b" font-size="10.5">int</text>
+<text x="96" y="1100" fill="#0f172a" font-size="11.5" font-weight="500">searched_at<tspan fill="#dc2626"></tspan></text>
+<text x="402" y="1100" text-anchor="end" fill="#64748b" font-size="10.5">timestamp</text>
+<rect x="60" y="1150" width="350" height="164" rx="8" fill="#ffffff" stroke="#67e8f9" stroke-width="1.5" filter="url(#shadow)"/>
+<rect x="60" y="1150" width="350" height="34" rx="8" fill="#155e75"/>
+<rect x="60" y="1176" width="350" height="8" fill="#155e75"/>
+<text x="72" y="1172" fill="#ffffff" font-size="13.5" font-weight="700">reading_room_seats</text>
+<text x="400" y="1171" text-anchor="end" fill="#cbd5e1" font-size="10">6 cols</text>
+<rect x="61" y="1184" width="348" height="20" fill="#fffbeb"/>
+<rect x="68" y="1187" width="22" height="14" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="0.8"/>
+<text x="79" y="1197.5" text-anchor="middle" fill="#92400e" font-size="9" font-weight="700">PK</text>
+<text x="96" y="1198" fill="#92400e" font-size="11.5" font-weight="700">id<tspan fill="#dc2626">*</tspan></text>
+<text x="402" y="1198" text-anchor="end" fill="#64748b" font-size="10.5">int</text>
+<rect x="61" y="1204" width="348" height="20" fill="#f8fafc"/>
+<rect x="68" y="1207" width="22" height="14" rx="3" fill="#f3e8ff" stroke="#9333ea" stroke-width="0.8"/>
+<text x="79" y="1217.5" text-anchor="middle" fill="#6b21a8" font-size="9" font-weight="700">UK</text>
+<text x="96" y="1218" fill="#0f172a" font-size="11.5" font-weight="500">seat_number<tspan fill="#dc2626">*</tspan></text>
+<text x="402" y="1218" text-anchor="end" fill="#64748b" font-size="10.5">varchar(20)</text>
+<text x="96" y="1238" fill="#0f172a" font-size="11.5" font-weight="500">room_section<tspan fill="#dc2626">*</tspan></text>
+<text x="402" y="1238" text-anchor="end" fill="#64748b" font-size="10.5">enum(&#x27;Quiet Zone&#x27;,&#x27;C..</text>
+<rect x="61" y="1244" width="348" height="20" fill="#f8fafc"/>
+<text x="96" y="1258" fill="#0f172a" font-size="11.5" font-weight="500">has_power_socket<tspan fill="#dc2626">*</tspan></text>
+<text x="402" y="1258" text-anchor="end" fill="#64748b" font-size="10.5">tinyint(1)</text>
+<text x="96" y="1278" fill="#0f172a" font-size="11.5" font-weight="500">has_lan<tspan fill="#dc2626">*</tspan></text>
+<text x="402" y="1278" text-anchor="end" fill="#64748b" font-size="10.5">tinyint(1)</text>
+<rect x="61" y="1284" width="348" height="20" fill="#f8fafc"/>
+<text x="96" y="1298" fill="#0f172a" font-size="11.5" font-weight="500">is_active<tspan fill="#dc2626">*</tspan></text>
+<text x="402" y="1298" text-anchor="end" fill="#64748b" font-size="10.5">tinyint(1)</text>
+<rect x="60" y="1348" width="350" height="244" rx="8" fill="#ffffff" stroke="#67e8f9" stroke-width="1.5" filter="url(#shadow)"/>
+<rect x="60" y="1348" width="350" height="34" rx="8" fill="#155e75"/>
+<rect x="60" y="1374" width="350" height="8" fill="#155e75"/>
+<text x="72" y="1370" fill="#ffffff" font-size="13.5" font-weight="700">seat_reservations</text>
+<text x="400" y="1369" text-anchor="end" fill="#cbd5e1" font-size="10">10 cols</text>
+<rect x="61" y="1382" width="348" height="20" fill="#fffbeb"/>
+<rect x="68" y="1385" width="22" height="14" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="0.8"/>
+<text x="79" y="1395.5" text-anchor="middle" fill="#92400e" font-size="9" font-weight="700">PK</text>
+<text x="96" y="1396" fill="#92400e" font-size="11.5" font-weight="700">id<tspan fill="#dc2626">*</tspan></text>
+<text x="402" y="1396" text-anchor="end" fill="#64748b" font-size="10.5">int</text>
+<rect x="61" y="1402" width="348" height="20" fill="#f8fafc"/>
+<rect x="68" y="1405" width="22" height="14" rx="3" fill="#f3e8ff" stroke="#9333ea" stroke-width="0.8"/>
+<text x="79" y="1415.5" text-anchor="middle" fill="#6b21a8" font-size="9" font-weight="700">UK</text>
+<text x="96" y="1416" fill="#0f172a" font-size="11.5" font-weight="500">reservation_code<tspan fill="#dc2626">*</tspan></text>
+<text x="402" y="1416" text-anchor="end" fill="#64748b" font-size="10.5">varchar(50)</text>
+<rect x="61" y="1422" width="348" height="20" fill="#eff6ff"/>
+<rect x="68" y="1425" width="22" height="14" rx="3" fill="#dbeafe" stroke="#2563eb" stroke-width="0.8"/>
+<text x="79" y="1435.5" text-anchor="middle" fill="#1e40af" font-size="9" font-weight="700">FK</text>
+<text x="96" y="1436" fill="#1e40af" font-size="11.5" font-weight="700">seat_id<tspan fill="#dc2626">*</tspan></text>
+<text x="402" y="1436" text-anchor="end" fill="#64748b" font-size="10.5">int</text>
+<rect x="61" y="1442" width="348" height="20" fill="#f8fafc"/>
+<rect x="61" y="1442" width="348" height="20" fill="#eff6ff"/>
+<rect x="68" y="1445" width="22" height="14" rx="3" fill="#dbeafe" stroke="#2563eb" stroke-width="0.8"/>
+<text x="79" y="1455.5" text-anchor="middle" fill="#1e40af" font-size="9" font-weight="700">FK</text>
+<text x="96" y="1456" fill="#1e40af" font-size="11.5" font-weight="700">user_id<tspan fill="#dc2626">*</tspan></text>
+<text x="402" y="1456" text-anchor="end" fill="#64748b" font-size="10.5">int</text>
+<text x="96" y="1476" fill="#0f172a" font-size="11.5" font-weight="500">booking_date<tspan fill="#dc2626">*</tspan></text>
+<text x="402" y="1476" text-anchor="end" fill="#64748b" font-size="10.5">date</text>
+<rect x="61" y="1482" width="348" height="20" fill="#f8fafc"/>
+<text x="96" y="1496" fill="#0f172a" font-size="11.5" font-weight="500">time_slot_start<tspan fill="#dc2626">*</tspan></text>
+<text x="402" y="1496" text-anchor="end" fill="#64748b" font-size="10.5">time</text>
+<text x="96" y="1516" fill="#0f172a" font-size="11.5" font-weight="500">time_slot_end<tspan fill="#dc2626">*</tspan></text>
+<text x="402" y="1516" text-anchor="end" fill="#64748b" font-size="10.5">time</text>
+<rect x="61" y="1522" width="348" height="20" fill="#f8fafc"/>
+<text x="96" y="1536" fill="#0f172a" font-size="11.5" font-weight="500">status<tspan fill="#dc2626">*</tspan></text>
+<text x="402" y="1536" text-anchor="end" fill="#64748b" font-size="10.5">enum(&#x27;confirmed&#x27;,&#x27;ch..</text>
+<text x="96" y="1556" fill="#0f172a" font-size="11.5" font-weight="500">check_in_time<tspan fill="#dc2626"></tspan></text>
+<text x="402" y="1556" text-anchor="end" fill="#64748b" font-size="10.5">datetime</text>
+<rect x="61" y="1562" width="348" height="20" fill="#f8fafc"/>
+<text x="96" y="1576" fill="#0f172a" font-size="11.5" font-weight="500">created_at<tspan fill="#dc2626"></tspan></text>
+<text x="402" y="1576" text-anchor="end" fill="#64748b" font-size="10.5">timestamp</text>
+<rect x="620" y="140" width="350" height="264" rx="8" fill="#ffffff" stroke="#93c5fd" stroke-width="1.5" filter="url(#shadow)"/>
+<rect x="620" y="140" width="350" height="34" rx="8" fill="#1e3a8a"/>
+<rect x="620" y="166" width="350" height="8" fill="#1e3a8a"/>
+<text x="632" y="162" fill="#ffffff" font-size="13.5" font-weight="700">users</text>
+<text x="960" y="161" text-anchor="end" fill="#cbd5e1" font-size="10">11 cols</text>
+<rect x="621" y="174" width="348" height="20" fill="#fffbeb"/>
+<rect x="628" y="177" width="22" height="14" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="0.8"/>
+<text x="639" y="187.5" text-anchor="middle" fill="#92400e" font-size="9" font-weight="700">PK</text>
+<text x="656" y="188" fill="#92400e" font-size="11.5" font-weight="700">id<tspan fill="#dc2626">*</tspan></text>
+<text x="962" y="188" text-anchor="end" fill="#64748b" font-size="10.5">int</text>
+<rect x="621" y="194" width="348" height="20" fill="#f8fafc"/>
+<rect x="628" y="197" width="22" height="14" rx="3" fill="#f3e8ff" stroke="#9333ea" stroke-width="0.8"/>
+<text x="639" y="207.5" text-anchor="middle" fill="#6b21a8" font-size="9" font-weight="700">UK</text>
+<text x="656" y="208" fill="#0f172a" font-size="11.5" font-weight="500">user_code<tspan fill="#dc2626">*</tspan></text>
+<text x="962" y="208" text-anchor="end" fill="#64748b" font-size="10.5">varchar(50)</text>
+<text x="656" y="228" fill="#0f172a" font-size="11.5" font-weight="500">name<tspan fill="#dc2626">*</tspan></text>
+<text x="962" y="228" text-anchor="end" fill="#64748b" font-size="10.5">varchar(120)</text>
+<rect x="621" y="234" width="348" height="20" fill="#f8fafc"/>
+<rect x="628" y="237" width="22" height="14" rx="3" fill="#f3e8ff" stroke="#9333ea" stroke-width="0.8"/>
+<text x="639" y="247.5" text-anchor="middle" fill="#6b21a8" font-size="9" font-weight="700">UK</text>
+<text x="656" y="248" fill="#0f172a" font-size="11.5" font-weight="500">email<tspan fill="#dc2626">*</tspan></text>
+<text x="962" y="248" text-anchor="end" fill="#64748b" font-size="10.5">varchar(120)</text>
+<text x="656" y="268" fill="#0f172a" font-size="11.5" font-weight="500">password_hash<tspan fill="#dc2626">*</tspan></text>
+<text x="962" y="268" text-anchor="end" fill="#64748b" font-size="10.5">varchar(255)</text>
+<rect x="621" y="274" width="348" height="20" fill="#f8fafc"/>
+<text x="656" y="288" fill="#0f172a" font-size="11.5" font-weight="500">role<tspan fill="#dc2626">*</tspan></text>
+<text x="962" y="288" text-anchor="end" fill="#64748b" font-size="10.5">enum(&#x27;admin&#x27;,&#x27;librar..</text>
+<text x="656" y="308" fill="#0f172a" font-size="11.5" font-weight="500">avatar<tspan fill="#dc2626"></tspan></text>
+<text x="962" y="308" text-anchor="end" fill="#64748b" font-size="10.5">varchar(255)</text>
+<rect x="621" y="314" width="348" height="20" fill="#f8fafc"/>
+<text x="656" y="328" fill="#0f172a" font-size="11.5" font-weight="500">phone<tspan fill="#dc2626"></tspan></text>
+<text x="962" y="328" text-anchor="end" fill="#64748b" font-size="10.5">varchar(25)</text>
+<text x="656" y="348" fill="#0f172a" font-size="11.5" font-weight="500">status<tspan fill="#dc2626">*</tspan></text>
+<text x="962" y="348" text-anchor="end" fill="#64748b" font-size="10.5">enum(&#x27;active&#x27;,&#x27;inact..</text>
+<rect x="621" y="354" width="348" height="20" fill="#f8fafc"/>
+<text x="656" y="368" fill="#0f172a" font-size="11.5" font-weight="500">created_at<tspan fill="#dc2626"></tspan></text>
+<text x="962" y="368" text-anchor="end" fill="#64748b" font-size="10.5">timestamp</text>
+<text x="656" y="388" fill="#0f172a" font-size="11.5" font-weight="500">updated_at<tspan fill="#dc2626"></tspan></text>
+<text x="962" y="388" text-anchor="end" fill="#64748b" font-size="10.5">timestamp</text>
+<rect x="620" y="444" width="350" height="164" rx="8" fill="#ffffff" stroke="#d8b4fe" stroke-width="1.5" filter="url(#shadow)"/>
+<rect x="620" y="444" width="350" height="34" rx="8" fill="#581c87"/>
+<rect x="620" y="470" width="350" height="8" fill="#581c87"/>
+<text x="632" y="466" fill="#ffffff" font-size="13.5" font-weight="700">reading_lists</text>
+<text x="960" y="465" text-anchor="end" fill="#cbd5e1" font-size="10">6 cols</text>
+<rect x="621" y="478" width="348" height="20" fill="#fffbeb"/>
+<rect x="628" y="481" width="22" height="14" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="0.8"/>
+<text x="639" y="491.5" text-anchor="middle" fill="#92400e" font-size="9" font-weight="700">PK</text>
+<text x="656" y="492" fill="#92400e" font-size="11.5" font-weight="700">id<tspan fill="#dc2626">*</tspan></text>
+<text x="962" y="492" text-anchor="end" fill="#64748b" font-size="10.5">int</text>
+<rect x="621" y="498" width="348" height="20" fill="#f8fafc"/>
+<rect x="621" y="498" width="348" height="20" fill="#eff6ff"/>
+<rect x="628" y="501" width="22" height="14" rx="3" fill="#dbeafe" stroke="#2563eb" stroke-width="0.8"/>
+<text x="639" y="511.5" text-anchor="middle" fill="#1e40af" font-size="9" font-weight="700">FK</text>
+<text x="656" y="512" fill="#1e40af" font-size="11.5" font-weight="700">user_id<tspan fill="#dc2626">*</tspan></text>
+<text x="962" y="512" text-anchor="end" fill="#64748b" font-size="10.5">int</text>
+<text x="656" y="532" fill="#0f172a" font-size="11.5" font-weight="500">title<tspan fill="#dc2626">*</tspan></text>
+<text x="962" y="532" text-anchor="end" fill="#64748b" font-size="10.5">varchar(150)</text>
+<rect x="621" y="538" width="348" height="20" fill="#f8fafc"/>
+<text x="656" y="552" fill="#0f172a" font-size="11.5" font-weight="500">description<tspan fill="#dc2626"></tspan></text>
+<text x="962" y="552" text-anchor="end" fill="#64748b" font-size="10.5">varchar(255)</text>
+<text x="656" y="572" fill="#0f172a" font-size="11.5" font-weight="500">is_public<tspan fill="#dc2626">*</tspan></text>
+<text x="962" y="572" text-anchor="end" fill="#64748b" font-size="10.5">tinyint(1)</text>
+<rect x="621" y="578" width="348" height="20" fill="#f8fafc"/>
+<text x="656" y="592" fill="#0f172a" font-size="11.5" font-weight="500">created_at<tspan fill="#dc2626"></tspan></text>
+<text x="962" y="592" text-anchor="end" fill="#64748b" font-size="10.5">timestamp</text>
+<rect x="620" y="648" width="350" height="124" rx="8" fill="#ffffff" stroke="#d8b4fe" stroke-width="1.5" filter="url(#shadow)"/>
+<rect x="620" y="648" width="350" height="34" rx="8" fill="#581c87"/>
+<rect x="620" y="674" width="350" height="8" fill="#581c87"/>
+<text x="632" y="670" fill="#ffffff" font-size="13.5" font-weight="700">reading_list_items</text>
+<text x="960" y="669" text-anchor="end" fill="#cbd5e1" font-size="10">4 cols</text>
+<rect x="621" y="682" width="348" height="20" fill="#fffbeb"/>
+<rect x="628" y="685" width="22" height="14" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="0.8"/>
+<text x="639" y="695.5" text-anchor="middle" fill="#92400e" font-size="9" font-weight="700">PK</text>
+<text x="656" y="696" fill="#92400e" font-size="11.5" font-weight="700">id<tspan fill="#dc2626">*</tspan></text>
+<text x="962" y="696" text-anchor="end" fill="#64748b" font-size="10.5">int</text>
+<rect x="621" y="702" width="348" height="20" fill="#f8fafc"/>
+<rect x="621" y="702" width="348" height="20" fill="#eff6ff"/>
+<rect x="628" y="705" width="22" height="14" rx="3" fill="#dbeafe" stroke="#2563eb" stroke-width="0.8"/>
+<text x="639" y="715.5" text-anchor="middle" fill="#1e40af" font-size="9" font-weight="700">FK</text>
+<text x="656" y="716" fill="#1e40af" font-size="11.5" font-weight="700">list_id<tspan fill="#dc2626">*</tspan></text>
+<text x="962" y="716" text-anchor="end" fill="#64748b" font-size="10.5">int</text>
+<rect x="621" y="722" width="348" height="20" fill="#eff6ff"/>
+<rect x="628" y="725" width="22" height="14" rx="3" fill="#dbeafe" stroke="#2563eb" stroke-width="0.8"/>
+<text x="639" y="735.5" text-anchor="middle" fill="#1e40af" font-size="9" font-weight="700">FK</text>
+<text x="656" y="736" fill="#1e40af" font-size="11.5" font-weight="700">book_id<tspan fill="#dc2626">*</tspan></text>
+<text x="962" y="736" text-anchor="end" fill="#64748b" font-size="10.5">int</text>
+<rect x="621" y="742" width="348" height="20" fill="#f8fafc"/>
+<text x="656" y="756" fill="#0f172a" font-size="11.5" font-weight="500">added_at<tspan fill="#dc2626"></tspan></text>
+<text x="962" y="756" text-anchor="end" fill="#64748b" font-size="10.5">timestamp</text>
+<rect x="620" y="812" width="350" height="204" rx="8" fill="#ffffff" stroke="#fdba74" stroke-width="1.5" filter="url(#shadow)"/>
+<rect x="620" y="812" width="350" height="34" rx="8" fill="#9a3412"/>
+<rect x="620" y="838" width="350" height="8" fill="#9a3412"/>
+<text x="632" y="834" fill="#ffffff" font-size="13.5" font-weight="700">fines</text>
+<text x="960" y="833" text-anchor="end" fill="#cbd5e1" font-size="10">8 cols</text>
+<rect x="621" y="846" width="348" height="20" fill="#fffbeb"/>
+<rect x="628" y="849" width="22" height="14" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="0.8"/>
+<text x="639" y="859.5" text-anchor="middle" fill="#92400e" font-size="9" font-weight="700">PK</text>
+<text x="656" y="860" fill="#92400e" font-size="11.5" font-weight="700">id<tspan fill="#dc2626">*</tspan></text>
+<text x="962" y="860" text-anchor="end" fill="#64748b" font-size="10.5">int</text>
+<rect x="621" y="866" width="348" height="20" fill="#f8fafc"/>
+<rect x="621" y="866" width="348" height="20" fill="#eff6ff"/>
+<rect x="628" y="869" width="22" height="14" rx="3" fill="#dbeafe" stroke="#2563eb" stroke-width="0.8"/>
+<text x="639" y="879.5" text-anchor="middle" fill="#1e40af" font-size="9" font-weight="700">FK</text>
+<text x="656" y="880" fill="#1e40af" font-size="11.5" font-weight="700">loan_id<tspan fill="#dc2626">*</tspan></text>
+<text x="962" y="880" text-anchor="end" fill="#64748b" font-size="10.5">int</text>
+<rect x="621" y="886" width="348" height="20" fill="#eff6ff"/>
+<rect x="628" y="889" width="22" height="14" rx="3" fill="#dbeafe" stroke="#2563eb" stroke-width="0.8"/>
+<text x="639" y="899.5" text-anchor="middle" fill="#1e40af" font-size="9" font-weight="700">FK</text>
+<text x="656" y="900" fill="#1e40af" font-size="11.5" font-weight="700">user_id<tspan fill="#dc2626">*</tspan></text>
+<text x="962" y="900" text-anchor="end" fill="#64748b" font-size="10.5">int</text>
+<rect x="621" y="906" width="348" height="20" fill="#f8fafc"/>
+<text x="656" y="920" fill="#0f172a" font-size="11.5" font-weight="500">days_overdue<tspan fill="#dc2626">*</tspan></text>
+<text x="962" y="920" text-anchor="end" fill="#64748b" font-size="10.5">int</text>
+<text x="656" y="940" fill="#0f172a" font-size="11.5" font-weight="500">amount<tspan fill="#dc2626">*</tspan></text>
+<text x="962" y="940" text-anchor="end" fill="#64748b" font-size="10.5">decimal(10,2)</text>
+<rect x="621" y="946" width="348" height="20" fill="#f8fafc"/>
+<text x="656" y="960" fill="#0f172a" font-size="11.5" font-weight="500">status<tspan fill="#dc2626">*</tspan></text>
+<text x="962" y="960" text-anchor="end" fill="#64748b" font-size="10.5">enum(&#x27;unpaid&#x27;,&#x27;paid&#x27;..</text>
+<text x="656" y="980" fill="#0f172a" font-size="11.5" font-weight="500">created_at<tspan fill="#dc2626"></tspan></text>
+<text x="962" y="980" text-anchor="end" fill="#64748b" font-size="10.5">timestamp</text>
+<rect x="621" y="986" width="348" height="20" fill="#f8fafc"/>
+<text x="656" y="1000" fill="#0f172a" font-size="11.5" font-weight="500">updated_at<tspan fill="#dc2626"></tspan></text>
+<text x="962" y="1000" text-anchor="end" fill="#64748b" font-size="10.5">timestamp</text>
+<rect x="620" y="1056" width="350" height="204" rx="8" fill="#ffffff" stroke="#fdba74" stroke-width="1.5" filter="url(#shadow)"/>
+<rect x="620" y="1056" width="350" height="34" rx="8" fill="#9a3412"/>
+<rect x="620" y="1082" width="350" height="8" fill="#9a3412"/>
+<text x="632" y="1078" fill="#ffffff" font-size="13.5" font-weight="700">payments</text>
+<text x="960" y="1077" text-anchor="end" fill="#cbd5e1" font-size="10">8 cols</text>
+<rect x="621" y="1090" width="348" height="20" fill="#fffbeb"/>
+<rect x="628" y="1093" width="22" height="14" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="0.8"/>
+<text x="639" y="1103.5" text-anchor="middle" fill="#92400e" font-size="9" font-weight="700">PK</text>
+<text x="656" y="1104" fill="#92400e" font-size="11.5" font-weight="700">id<tspan fill="#dc2626">*</tspan></text>
+<text x="962" y="1104" text-anchor="end" fill="#64748b" font-size="10.5">int</text>
+<rect x="621" y="1110" width="348" height="20" fill="#f8fafc"/>
+<rect x="628" y="1113" width="22" height="14" rx="3" fill="#f3e8ff" stroke="#9333ea" stroke-width="0.8"/>
+<text x="639" y="1123.5" text-anchor="middle" fill="#6b21a8" font-size="9" font-weight="700">UK</text>
+<text x="656" y="1124" fill="#0f172a" font-size="11.5" font-weight="500">receipt_no<tspan fill="#dc2626">*</tspan></text>
+<text x="962" y="1124" text-anchor="end" fill="#64748b" font-size="10.5">varchar(50)</text>
+<rect x="621" y="1130" width="348" height="20" fill="#eff6ff"/>
+<rect x="628" y="1133" width="22" height="14" rx="3" fill="#dbeafe" stroke="#2563eb" stroke-width="0.8"/>
+<text x="639" y="1143.5" text-anchor="middle" fill="#1e40af" font-size="9" font-weight="700">FK</text>
+<text x="656" y="1144" fill="#1e40af" font-size="11.5" font-weight="700">fine_id<tspan fill="#dc2626">*</tspan></text>
+<text x="962" y="1144" text-anchor="end" fill="#64748b" font-size="10.5">int</text>
+<rect x="621" y="1150" width="348" height="20" fill="#f8fafc"/>
+<rect x="621" y="1150" width="348" height="20" fill="#eff6ff"/>
+<rect x="628" y="1153" width="22" height="14" rx="3" fill="#dbeafe" stroke="#2563eb" stroke-width="0.8"/>
+<text x="639" y="1163.5" text-anchor="middle" fill="#1e40af" font-size="9" font-weight="700">FK</text>
+<text x="656" y="1164" fill="#1e40af" font-size="11.5" font-weight="700">user_id<tspan fill="#dc2626">*</tspan></text>
+<text x="962" y="1164" text-anchor="end" fill="#64748b" font-size="10.5">int</text>
+<text x="656" y="1184" fill="#0f172a" font-size="11.5" font-weight="500">amount_paid<tspan fill="#dc2626">*</tspan></text>
+<text x="962" y="1184" text-anchor="end" fill="#64748b" font-size="10.5">decimal(10,2)</text>
+<rect x="621" y="1190" width="348" height="20" fill="#f8fafc"/>
+<text x="656" y="1204" fill="#0f172a" font-size="11.5" font-weight="500">payment_method<tspan fill="#dc2626">*</tspan></text>
+<text x="962" y="1204" text-anchor="end" fill="#64748b" font-size="10.5">enum(&#x27;cash&#x27;,&#x27;card&#x27;,&#x27;..</text>
+<rect x="621" y="1210" width="348" height="20" fill="#eff6ff"/>
+<rect x="628" y="1213" width="22" height="14" rx="3" fill="#dbeafe" stroke="#2563eb" stroke-width="0.8"/>
+<text x="639" y="1223.5" text-anchor="middle" fill="#1e40af" font-size="9" font-weight="700">FK</text>
+<text x="656" y="1224" fill="#1e40af" font-size="11.5" font-weight="700">collected_by<tspan fill="#dc2626">*</tspan></text>
+<text x="962" y="1224" text-anchor="end" fill="#64748b" font-size="10.5">int</text>
+<rect x="621" y="1230" width="348" height="20" fill="#f8fafc"/>
+<text x="656" y="1244" fill="#0f172a" font-size="11.5" font-weight="500">payment_date<tspan fill="#dc2626">*</tspan></text>
+<text x="962" y="1244" text-anchor="end" fill="#64748b" font-size="10.5">datetime</text>
+<rect x="620" y="1300" width="350" height="164" rx="8" fill="#ffffff" stroke="#93c5fd" stroke-width="1.5" filter="url(#shadow)"/>
+<rect x="620" y="1300" width="350" height="34" rx="8" fill="#1e3a8a"/>
+<rect x="620" y="1326" width="350" height="8" fill="#1e3a8a"/>
+<text x="632" y="1322" fill="#ffffff" font-size="13.5" font-weight="700">library_settings</text>
+<text x="960" y="1321" text-anchor="end" fill="#cbd5e1" font-size="10">6 cols</text>
+<rect x="621" y="1334" width="348" height="20" fill="#fffbeb"/>
+<rect x="628" y="1337" width="22" height="14" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="0.8"/>
+<text x="639" y="1347.5" text-anchor="middle" fill="#92400e" font-size="9" font-weight="700">PK</text>
+<text x="656" y="1348" fill="#92400e" font-size="11.5" font-weight="700">id<tspan fill="#dc2626">*</tspan></text>
+<text x="962" y="1348" text-anchor="end" fill="#64748b" font-size="10.5">int</text>
+<rect x="621" y="1354" width="348" height="20" fill="#f8fafc"/>
+<rect x="628" y="1357" width="22" height="14" rx="3" fill="#f3e8ff" stroke="#9333ea" stroke-width="0.8"/>
+<text x="639" y="1367.5" text-anchor="middle" fill="#6b21a8" font-size="9" font-weight="700">UK</text>
+<text x="656" y="1368" fill="#0f172a" font-size="11.5" font-weight="500">setting_key<tspan fill="#dc2626">*</tspan></text>
+<text x="962" y="1368" text-anchor="end" fill="#64748b" font-size="10.5">varchar(100)</text>
+<text x="656" y="1388" fill="#0f172a" font-size="11.5" font-weight="500">setting_value<tspan fill="#dc2626">*</tspan></text>
+<text x="962" y="1388" text-anchor="end" fill="#64748b" font-size="10.5">text</text>
+<rect x="621" y="1394" width="348" height="20" fill="#f8fafc"/>
+<text x="656" y="1408" fill="#0f172a" font-size="11.5" font-weight="500">setting_group<tspan fill="#dc2626">*</tspan></text>
+<text x="962" y="1408" text-anchor="end" fill="#64748b" font-size="10.5">varchar(50)</text>
+<text x="656" y="1428" fill="#0f172a" font-size="11.5" font-weight="500">description<tspan fill="#dc2626"></tspan></text>
+<text x="962" y="1428" text-anchor="end" fill="#64748b" font-size="10.5">varchar(255)</text>
+<rect x="621" y="1434" width="348" height="20" fill="#f8fafc"/>
+<text x="656" y="1448" fill="#0f172a" font-size="11.5" font-weight="500">updated_at<tspan fill="#dc2626"></tspan></text>
+<text x="962" y="1448" text-anchor="end" fill="#64748b" font-size="10.5">timestamp</text>
+<rect x="1190" y="140" width="360" height="344" rx="8" fill="#ffffff" stroke="#fdba74" stroke-width="1.5" filter="url(#shadow)"/>
+<rect x="1190" y="140" width="360" height="34" rx="8" fill="#9a3412"/>
+<rect x="1190" y="166" width="360" height="8" fill="#9a3412"/>
+<text x="1202" y="162" fill="#ffffff" font-size="13.5" font-weight="700">loans</text>
+<text x="1540" y="161" text-anchor="end" fill="#cbd5e1" font-size="10">15 cols</text>
+<rect x="1191" y="174" width="358" height="20" fill="#fffbeb"/>
+<rect x="1198" y="177" width="22" height="14" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="0.8"/>
+<text x="1209" y="187.5" text-anchor="middle" fill="#92400e" font-size="9" font-weight="700">PK</text>
+<text x="1226" y="188" fill="#92400e" font-size="11.5" font-weight="700">id<tspan fill="#dc2626">*</tspan></text>
+<text x="1542" y="188" text-anchor="end" fill="#64748b" font-size="10.5">int</text>
+<rect x="1191" y="194" width="358" height="20" fill="#f8fafc"/>
+<rect x="1198" y="197" width="22" height="14" rx="3" fill="#f3e8ff" stroke="#9333ea" stroke-width="0.8"/>
+<text x="1209" y="207.5" text-anchor="middle" fill="#6b21a8" font-size="9" font-weight="700">UK</text>
+<text x="1226" y="208" fill="#0f172a" font-size="11.5" font-weight="500">loan_code<tspan fill="#dc2626">*</tspan></text>
+<text x="1542" y="208" text-anchor="end" fill="#64748b" font-size="10.5">varchar(50)</text>
+<rect x="1191" y="214" width="358" height="20" fill="#eff6ff"/>
+<rect x="1198" y="217" width="22" height="14" rx="3" fill="#dbeafe" stroke="#2563eb" stroke-width="0.8"/>
+<text x="1209" y="227.5" text-anchor="middle" fill="#1e40af" font-size="9" font-weight="700">FK</text>
+<text x="1226" y="228" fill="#1e40af" font-size="11.5" font-weight="700">copy_id<tspan fill="#dc2626">*</tspan></text>
+<text x="1542" y="228" text-anchor="end" fill="#64748b" font-size="10.5">int</text>
+<rect x="1191" y="234" width="358" height="20" fill="#f8fafc"/>
+<rect x="1191" y="234" width="358" height="20" fill="#eff6ff"/>
+<rect x="1198" y="237" width="22" height="14" rx="3" fill="#dbeafe" stroke="#2563eb" stroke-width="0.8"/>
+<text x="1209" y="247.5" text-anchor="middle" fill="#1e40af" font-size="9" font-weight="700">FK</text>
+<text x="1226" y="248" fill="#1e40af" font-size="11.5" font-weight="700">book_id<tspan fill="#dc2626">*</tspan></text>
+<text x="1542" y="248" text-anchor="end" fill="#64748b" font-size="10.5">int</text>
+<rect x="1191" y="254" width="358" height="20" fill="#eff6ff"/>
+<rect x="1198" y="257" width="22" height="14" rx="3" fill="#dbeafe" stroke="#2563eb" stroke-width="0.8"/>
+<text x="1209" y="267.5" text-anchor="middle" fill="#1e40af" font-size="9" font-weight="700">FK</text>
+<text x="1226" y="268" fill="#1e40af" font-size="11.5" font-weight="700">user_id<tspan fill="#dc2626">*</tspan></text>
+<text x="1542" y="268" text-anchor="end" fill="#64748b" font-size="10.5">int</text>
+<rect x="1191" y="274" width="358" height="20" fill="#f8fafc"/>
+<rect x="1191" y="274" width="358" height="20" fill="#eff6ff"/>
+<rect x="1198" y="277" width="22" height="14" rx="3" fill="#dbeafe" stroke="#2563eb" stroke-width="0.8"/>
+<text x="1209" y="287.5" text-anchor="middle" fill="#1e40af" font-size="9" font-weight="700">FK</text>
+<text x="1226" y="288" fill="#1e40af" font-size="11.5" font-weight="700">issued_by<tspan fill="#dc2626">*</tspan></text>
+<text x="1542" y="288" text-anchor="end" fill="#64748b" font-size="10.5">int</text>
+<text x="1226" y="308" fill="#0f172a" font-size="11.5" font-weight="500">issue_date<tspan fill="#dc2626">*</tspan></text>
+<text x="1542" y="308" text-anchor="end" fill="#64748b" font-size="10.5">datetime</text>
+<rect x="1191" y="314" width="358" height="20" fill="#f8fafc"/>
+<text x="1226" y="328" fill="#0f172a" font-size="11.5" font-weight="500">due_date<tspan fill="#dc2626">*</tspan></text>
+<text x="1542" y="328" text-anchor="end" fill="#64748b" font-size="10.5">datetime</text>
+<text x="1226" y="348" fill="#0f172a" font-size="11.5" font-weight="500">return_date<tspan fill="#dc2626"></tspan></text>
+<text x="1542" y="348" text-anchor="end" fill="#64748b" font-size="10.5">datetime</text>
+<rect x="1191" y="354" width="358" height="20" fill="#f8fafc"/>
+<rect x="1191" y="354" width="358" height="20" fill="#eff6ff"/>
+<rect x="1198" y="357" width="22" height="14" rx="3" fill="#dbeafe" stroke="#2563eb" stroke-width="0.8"/>
+<text x="1209" y="367.5" text-anchor="middle" fill="#1e40af" font-size="9" font-weight="700">FK</text>
+<text x="1226" y="368" fill="#1e40af" font-size="11.5" font-weight="700">returned_to<tspan fill="#dc2626"></tspan></text>
+<text x="1542" y="368" text-anchor="end" fill="#64748b" font-size="10.5">int</text>
+<text x="1226" y="388" fill="#0f172a" font-size="11.5" font-weight="500">status<tspan fill="#dc2626">*</tspan></text>
+<text x="1542" y="388" text-anchor="end" fill="#64748b" font-size="10.5">enum(&#x27;active&#x27;,&#x27;retur..</text>
+<rect x="1191" y="394" width="358" height="20" fill="#f8fafc"/>
+<text x="1226" y="408" fill="#0f172a" font-size="11.5" font-weight="500">renew_count<tspan fill="#dc2626">*</tspan></text>
+<text x="1542" y="408" text-anchor="end" fill="#64748b" font-size="10.5">int</text>
+<text x="1226" y="428" fill="#0f172a" font-size="11.5" font-weight="500">max_renews<tspan fill="#dc2626">*</tspan></text>
+<text x="1542" y="428" text-anchor="end" fill="#64748b" font-size="10.5">int</text>
+<rect x="1191" y="434" width="358" height="20" fill="#f8fafc"/>
+<text x="1226" y="448" fill="#0f172a" font-size="11.5" font-weight="500">created_at<tspan fill="#dc2626"></tspan></text>
+<text x="1542" y="448" text-anchor="end" fill="#64748b" font-size="10.5">timestamp</text>
+<text x="1226" y="468" fill="#0f172a" font-size="11.5" font-weight="500">updated_at<tspan fill="#dc2626"></tspan></text>
+<text x="1542" y="468" text-anchor="end" fill="#64748b" font-size="10.5">timestamp</text>
+<rect x="1190" y="532" width="360" height="244" rx="8" fill="#ffffff" stroke="#fdba74" stroke-width="1.5" filter="url(#shadow)"/>
+<rect x="1190" y="532" width="360" height="34" rx="8" fill="#9a3412"/>
+<rect x="1190" y="558" width="360" height="8" fill="#9a3412"/>
+<text x="1202" y="554" fill="#ffffff" font-size="13.5" font-weight="700">reservations</text>
+<text x="1540" y="553" text-anchor="end" fill="#cbd5e1" font-size="10">10 cols</text>
+<rect x="1191" y="566" width="358" height="20" fill="#fffbeb"/>
+<rect x="1198" y="569" width="22" height="14" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="0.8"/>
+<text x="1209" y="579.5" text-anchor="middle" fill="#92400e" font-size="9" font-weight="700">PK</text>
+<text x="1226" y="580" fill="#92400e" font-size="11.5" font-weight="700">id<tspan fill="#dc2626">*</tspan></text>
+<text x="1542" y="580" text-anchor="end" fill="#64748b" font-size="10.5">int</text>
+<rect x="1191" y="586" width="358" height="20" fill="#f8fafc"/>
+<rect x="1191" y="586" width="358" height="20" fill="#eff6ff"/>
+<rect x="1198" y="589" width="22" height="14" rx="3" fill="#dbeafe" stroke="#2563eb" stroke-width="0.8"/>
+<text x="1209" y="599.5" text-anchor="middle" fill="#1e40af" font-size="9" font-weight="700">FK</text>
+<text x="1226" y="600" fill="#1e40af" font-size="11.5" font-weight="700">book_id<tspan fill="#dc2626">*</tspan></text>
+<text x="1542" y="600" text-anchor="end" fill="#64748b" font-size="10.5">int</text>
+<rect x="1191" y="606" width="358" height="20" fill="#eff6ff"/>
+<rect x="1198" y="609" width="22" height="14" rx="3" fill="#dbeafe" stroke="#2563eb" stroke-width="0.8"/>
+<text x="1209" y="619.5" text-anchor="middle" fill="#1e40af" font-size="9" font-weight="700">FK</text>
+<text x="1226" y="620" fill="#1e40af" font-size="11.5" font-weight="700">user_id<tspan fill="#dc2626">*</tspan></text>
+<text x="1542" y="620" text-anchor="end" fill="#64748b" font-size="10.5">int</text>
+<rect x="1191" y="626" width="358" height="20" fill="#f8fafc"/>
+<rect x="1191" y="626" width="358" height="20" fill="#eff6ff"/>
+<rect x="1198" y="629" width="22" height="14" rx="3" fill="#dbeafe" stroke="#2563eb" stroke-width="0.8"/>
+<text x="1209" y="639.5" text-anchor="middle" fill="#1e40af" font-size="9" font-weight="700">FK</text>
+<text x="1226" y="640" fill="#1e40af" font-size="11.5" font-weight="700">reserved_copy_id<tspan fill="#dc2626"></tspan></text>
+<text x="1542" y="640" text-anchor="end" fill="#64748b" font-size="10.5">int</text>
+<text x="1226" y="660" fill="#0f172a" font-size="11.5" font-weight="500">reservation_date<tspan fill="#dc2626">*</tspan></text>
+<text x="1542" y="660" text-anchor="end" fill="#64748b" font-size="10.5">datetime</text>
+<rect x="1191" y="666" width="358" height="20" fill="#f8fafc"/>
+<text x="1226" y="680" fill="#0f172a" font-size="11.5" font-weight="500">queue_position<tspan fill="#dc2626">*</tspan></text>
+<text x="1542" y="680" text-anchor="end" fill="#64748b" font-size="10.5">int</text>
+<text x="1226" y="700" fill="#0f172a" font-size="11.5" font-weight="500">status<tspan fill="#dc2626">*</tspan></text>
+<text x="1542" y="700" text-anchor="end" fill="#64748b" font-size="10.5">enum(&#x27;pending&#x27;,&#x27;read..</text>
+<rect x="1191" y="706" width="358" height="20" fill="#f8fafc"/>
+<text x="1226" y="720" fill="#0f172a" font-size="11.5" font-weight="500">notified_at<tspan fill="#dc2626"></tspan></text>
+<text x="1542" y="720" text-anchor="end" fill="#64748b" font-size="10.5">datetime</text>
+<text x="1226" y="740" fill="#0f172a" font-size="11.5" font-weight="500">pickup_deadline<tspan fill="#dc2626"></tspan></text>
+<text x="1542" y="740" text-anchor="end" fill="#64748b" font-size="10.5">datetime</text>
+<rect x="1191" y="746" width="358" height="20" fill="#f8fafc"/>
+<text x="1226" y="760" fill="#0f172a" font-size="11.5" font-weight="500">created_at<tspan fill="#dc2626"></tspan></text>
+<text x="1542" y="760" text-anchor="end" fill="#64748b" font-size="10.5">timestamp</text>
+<rect x="1190" y="824" width="360" height="164" rx="8" fill="#ffffff" stroke="#86efac" stroke-width="1.5" filter="url(#shadow)"/>
+<rect x="1190" y="824" width="360" height="34" rx="8" fill="#14532d"/>
+<rect x="1190" y="850" width="360" height="8" fill="#14532d"/>
+<text x="1202" y="846" fill="#ffffff" font-size="13.5" font-weight="700">book_reviews</text>
+<text x="1540" y="845" text-anchor="end" fill="#cbd5e1" font-size="10">6 cols</text>
+<rect x="1191" y="858" width="358" height="20" fill="#fffbeb"/>
+<rect x="1198" y="861" width="22" height="14" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="0.8"/>
+<text x="1209" y="871.5" text-anchor="middle" fill="#92400e" font-size="9" font-weight="700">PK</text>
+<text x="1226" y="872" fill="#92400e" font-size="11.5" font-weight="700">id<tspan fill="#dc2626">*</tspan></text>
+<text x="1542" y="872" text-anchor="end" fill="#64748b" font-size="10.5">int</text>
+<rect x="1191" y="878" width="358" height="20" fill="#f8fafc"/>
+<rect x="1191" y="878" width="358" height="20" fill="#eff6ff"/>
+<rect x="1198" y="881" width="22" height="14" rx="3" fill="#dbeafe" stroke="#2563eb" stroke-width="0.8"/>
+<text x="1209" y="891.5" text-anchor="middle" fill="#1e40af" font-size="9" font-weight="700">FK</text>
+<text x="1226" y="892" fill="#1e40af" font-size="11.5" font-weight="700">book_id<tspan fill="#dc2626">*</tspan></text>
+<text x="1542" y="892" text-anchor="end" fill="#64748b" font-size="10.5">int</text>
+<rect x="1191" y="898" width="358" height="20" fill="#eff6ff"/>
+<rect x="1198" y="901" width="22" height="14" rx="3" fill="#dbeafe" stroke="#2563eb" stroke-width="0.8"/>
+<text x="1209" y="911.5" text-anchor="middle" fill="#1e40af" font-size="9" font-weight="700">FK</text>
+<text x="1226" y="912" fill="#1e40af" font-size="11.5" font-weight="700">user_id<tspan fill="#dc2626">*</tspan></text>
+<text x="1542" y="912" text-anchor="end" fill="#64748b" font-size="10.5">int</text>
+<rect x="1191" y="918" width="358" height="20" fill="#f8fafc"/>
+<text x="1226" y="932" fill="#0f172a" font-size="11.5" font-weight="500">rating<tspan fill="#dc2626">*</tspan></text>
+<text x="1542" y="932" text-anchor="end" fill="#64748b" font-size="10.5">int</text>
+<text x="1226" y="952" fill="#0f172a" font-size="11.5" font-weight="500">review_text<tspan fill="#dc2626"></tspan></text>
+<text x="1542" y="952" text-anchor="end" fill="#64748b" font-size="10.5">text</text>
+<rect x="1191" y="958" width="358" height="20" fill="#f8fafc"/>
+<text x="1226" y="972" fill="#0f172a" font-size="11.5" font-weight="500">created_at<tspan fill="#dc2626"></tspan></text>
+<text x="1542" y="972" text-anchor="end" fill="#64748b" font-size="10.5">timestamp</text>
+<rect x="1190" y="1036" width="360" height="204" rx="8" fill="#ffffff" stroke="#d8b4fe" stroke-width="1.5" filter="url(#shadow)"/>
+<rect x="1190" y="1036" width="360" height="34" rx="8" fill="#581c87"/>
+<rect x="1190" y="1062" width="360" height="8" fill="#581c87"/>
+<text x="1202" y="1058" fill="#ffffff" font-size="13.5" font-weight="700">reading_progress</text>
+<text x="1540" y="1057" text-anchor="end" fill="#cbd5e1" font-size="10">8 cols</text>
+<rect x="1191" y="1070" width="358" height="20" fill="#fffbeb"/>
+<rect x="1198" y="1073" width="22" height="14" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="0.8"/>
+<text x="1209" y="1083.5" text-anchor="middle" fill="#92400e" font-size="9" font-weight="700">PK</text>
+<text x="1226" y="1084" fill="#92400e" font-size="11.5" font-weight="700">id<tspan fill="#dc2626">*</tspan></text>
+<text x="1542" y="1084" text-anchor="end" fill="#64748b" font-size="10.5">int</text>
+<rect x="1191" y="1090" width="358" height="20" fill="#f8fafc"/>
+<rect x="1191" y="1090" width="358" height="20" fill="#eff6ff"/>
+<rect x="1198" y="1093" width="22" height="14" rx="3" fill="#dbeafe" stroke="#2563eb" stroke-width="0.8"/>
+<text x="1209" y="1103.5" text-anchor="middle" fill="#1e40af" font-size="9" font-weight="700">FK</text>
+<text x="1226" y="1104" fill="#1e40af" font-size="11.5" font-weight="700">user_id<tspan fill="#dc2626">*</tspan></text>
+<text x="1542" y="1104" text-anchor="end" fill="#64748b" font-size="10.5">int</text>
+<rect x="1191" y="1110" width="358" height="20" fill="#eff6ff"/>
+<rect x="1198" y="1113" width="22" height="14" rx="3" fill="#dbeafe" stroke="#2563eb" stroke-width="0.8"/>
+<text x="1209" y="1123.5" text-anchor="middle" fill="#1e40af" font-size="9" font-weight="700">FK</text>
+<text x="1226" y="1124" fill="#1e40af" font-size="11.5" font-weight="700">study_path_id<tspan fill="#dc2626">*</tspan></text>
+<text x="1542" y="1124" text-anchor="end" fill="#64748b" font-size="10.5">int</text>
+<rect x="1191" y="1130" width="358" height="20" fill="#f8fafc"/>
+<rect x="1191" y="1130" width="358" height="20" fill="#eff6ff"/>
+<rect x="1198" y="1133" width="22" height="14" rx="3" fill="#dbeafe" stroke="#2563eb" stroke-width="0.8"/>
+<text x="1209" y="1143.5" text-anchor="middle" fill="#1e40af" font-size="9" font-weight="700">FK</text>
+<text x="1226" y="1144" fill="#1e40af" font-size="11.5" font-weight="700">book_id<tspan fill="#dc2626">*</tspan></text>
+<text x="1542" y="1144" text-anchor="end" fill="#64748b" font-size="10.5">int</text>
+<text x="1226" y="1164" fill="#0f172a" font-size="11.5" font-weight="500">status<tspan fill="#dc2626">*</tspan></text>
+<text x="1542" y="1164" text-anchor="end" fill="#64748b" font-size="10.5">enum(&#x27;enrolled&#x27;,&#x27;rea..</text>
+<rect x="1191" y="1170" width="358" height="20" fill="#f8fafc"/>
+<text x="1226" y="1184" fill="#0f172a" font-size="11.5" font-weight="500">notes<tspan fill="#dc2626"></tspan></text>
+<text x="1542" y="1184" text-anchor="end" fill="#64748b" font-size="10.5">text</text>
+<text x="1226" y="1204" fill="#0f172a" font-size="11.5" font-weight="500">completed_at<tspan fill="#dc2626"></tspan></text>
+<text x="1542" y="1204" text-anchor="end" fill="#64748b" font-size="10.5">datetime</text>
+<rect x="1191" y="1210" width="358" height="20" fill="#f8fafc"/>
+<text x="1226" y="1224" fill="#0f172a" font-size="11.5" font-weight="500">updated_at<tspan fill="#dc2626"></tspan></text>
+<text x="1542" y="1224" text-anchor="end" fill="#64748b" font-size="10.5">timestamp</text>
+<rect x="1770" y="140" width="360" height="364" rx="8" fill="#ffffff" stroke="#86efac" stroke-width="1.5" filter="url(#shadow)"/>
+<rect x="1770" y="140" width="360" height="34" rx="8" fill="#14532d"/>
+<rect x="1770" y="166" width="360" height="8" fill="#14532d"/>
+<text x="1782" y="162" fill="#ffffff" font-size="13.5" font-weight="700">books</text>
+<text x="2120" y="161" text-anchor="end" fill="#cbd5e1" font-size="10">16 cols</text>
+<rect x="1771" y="174" width="358" height="20" fill="#fffbeb"/>
+<rect x="1778" y="177" width="22" height="14" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="0.8"/>
+<text x="1789" y="187.5" text-anchor="middle" fill="#92400e" font-size="9" font-weight="700">PK</text>
+<text x="1806" y="188" fill="#92400e" font-size="11.5" font-weight="700">id<tspan fill="#dc2626">*</tspan></text>
+<text x="2122" y="188" text-anchor="end" fill="#64748b" font-size="10.5">int</text>
+<rect x="1771" y="194" width="358" height="20" fill="#f8fafc"/>
+<rect x="1778" y="197" width="22" height="14" rx="3" fill="#f3e8ff" stroke="#9333ea" stroke-width="0.8"/>
+<text x="1789" y="207.5" text-anchor="middle" fill="#6b21a8" font-size="9" font-weight="700">UK</text>
+<text x="1806" y="208" fill="#0f172a" font-size="11.5" font-weight="500">isbn<tspan fill="#dc2626">*</tspan></text>
+<text x="2122" y="208" text-anchor="end" fill="#64748b" font-size="10.5">varchar(25)</text>
+<text x="1806" y="228" fill="#0f172a" font-size="11.5" font-weight="500">title<tspan fill="#dc2626">*</tspan></text>
+<text x="2122" y="228" text-anchor="end" fill="#64748b" font-size="10.5">varchar(255)</text>
+<rect x="1771" y="234" width="358" height="20" fill="#f8fafc"/>
+<text x="1806" y="248" fill="#0f172a" font-size="11.5" font-weight="500">subtitle<tspan fill="#dc2626"></tspan></text>
+<text x="2122" y="248" text-anchor="end" fill="#64748b" font-size="10.5">varchar(255)</text>
+<rect x="1771" y="254" width="358" height="20" fill="#eff6ff"/>
+<rect x="1778" y="257" width="22" height="14" rx="3" fill="#dbeafe" stroke="#2563eb" stroke-width="0.8"/>
+<text x="1789" y="267.5" text-anchor="middle" fill="#1e40af" font-size="9" font-weight="700">FK</text>
+<text x="1806" y="268" fill="#1e40af" font-size="11.5" font-weight="700">category_id<tspan fill="#dc2626">*</tspan></text>
+<text x="2122" y="268" text-anchor="end" fill="#64748b" font-size="10.5">int</text>
+<rect x="1771" y="274" width="358" height="20" fill="#f8fafc"/>
+<text x="1806" y="288" fill="#0f172a" font-size="11.5" font-weight="500">publisher<tspan fill="#dc2626"></tspan></text>
+<text x="2122" y="288" text-anchor="end" fill="#64748b" font-size="10.5">varchar(150)</text>
+<text x="1806" y="308" fill="#0f172a" font-size="11.5" font-weight="500">publication_year<tspan fill="#dc2626"></tspan></text>
+<text x="2122" y="308" text-anchor="end" fill="#64748b" font-size="10.5">int</text>
+<rect x="1771" y="314" width="358" height="20" fill="#f8fafc"/>
+<text x="1806" y="328" fill="#0f172a" font-size="11.5" font-weight="500">edition<tspan fill="#dc2626"></tspan></text>
+<text x="2122" y="328" text-anchor="end" fill="#64748b" font-size="10.5">varchar(50)</text>
+<text x="1806" y="348" fill="#0f172a" font-size="11.5" font-weight="500">language<tspan fill="#dc2626"></tspan></text>
+<text x="2122" y="348" text-anchor="end" fill="#64748b" font-size="10.5">varchar(50)</text>
+<rect x="1771" y="354" width="358" height="20" fill="#f8fafc"/>
+<text x="1806" y="368" fill="#0f172a" font-size="11.5" font-weight="500">pages<tspan fill="#dc2626"></tspan></text>
+<text x="2122" y="368" text-anchor="end" fill="#64748b" font-size="10.5">int</text>
+<text x="1806" y="388" fill="#0f172a" font-size="11.5" font-weight="500">description<tspan fill="#dc2626"></tspan></text>
+<text x="2122" y="388" text-anchor="end" fill="#64748b" font-size="10.5">text</text>
+<rect x="1771" y="394" width="358" height="20" fill="#f8fafc"/>
+<text x="1806" y="408" fill="#0f172a" font-size="11.5" font-weight="500">cover_image<tspan fill="#dc2626"></tspan></text>
+<text x="2122" y="408" text-anchor="end" fill="#64748b" font-size="10.5">varchar(255)</text>
+<text x="1806" y="428" fill="#0f172a" font-size="11.5" font-weight="500">total_copies<tspan fill="#dc2626">*</tspan></text>
+<text x="2122" y="428" text-anchor="end" fill="#64748b" font-size="10.5">int</text>
+<rect x="1771" y="434" width="358" height="20" fill="#f8fafc"/>
+<text x="1806" y="448" fill="#0f172a" font-size="11.5" font-weight="500">available_copies<tspan fill="#dc2626">*</tspan></text>
+<text x="2122" y="448" text-anchor="end" fill="#64748b" font-size="10.5">int</text>
+<text x="1806" y="468" fill="#0f172a" font-size="11.5" font-weight="500">created_at<tspan fill="#dc2626"></tspan></text>
+<text x="2122" y="468" text-anchor="end" fill="#64748b" font-size="10.5">timestamp</text>
+<rect x="1771" y="474" width="358" height="20" fill="#f8fafc"/>
+<text x="1806" y="488" fill="#0f172a" font-size="11.5" font-weight="500">updated_at<tspan fill="#dc2626"></tspan></text>
+<text x="2122" y="488" text-anchor="end" fill="#64748b" font-size="10.5">timestamp</text>
+<rect x="1770" y="552" width="360" height="224" rx="8" fill="#ffffff" stroke="#86efac" stroke-width="1.5" filter="url(#shadow)"/>
+<rect x="1770" y="552" width="360" height="34" rx="8" fill="#14532d"/>
+<rect x="1770" y="578" width="360" height="8" fill="#14532d"/>
+<text x="1782" y="574" fill="#ffffff" font-size="13.5" font-weight="700">book_copies</text>
+<text x="2120" y="573" text-anchor="end" fill="#cbd5e1" font-size="10">9 cols</text>
+<rect x="1771" y="586" width="358" height="20" fill="#fffbeb"/>
+<rect x="1778" y="589" width="22" height="14" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="0.8"/>
+<text x="1789" y="599.5" text-anchor="middle" fill="#92400e" font-size="9" font-weight="700">PK</text>
+<text x="1806" y="600" fill="#92400e" font-size="11.5" font-weight="700">id<tspan fill="#dc2626">*</tspan></text>
+<text x="2122" y="600" text-anchor="end" fill="#64748b" font-size="10.5">int</text>
+<rect x="1771" y="606" width="358" height="20" fill="#f8fafc"/>
+<rect x="1771" y="606" width="358" height="20" fill="#eff6ff"/>
+<rect x="1778" y="609" width="22" height="14" rx="3" fill="#dbeafe" stroke="#2563eb" stroke-width="0.8"/>
+<text x="1789" y="619.5" text-anchor="middle" fill="#1e40af" font-size="9" font-weight="700">FK</text>
+<text x="1806" y="620" fill="#1e40af" font-size="11.5" font-weight="700">book_id<tspan fill="#dc2626">*</tspan></text>
+<text x="2122" y="620" text-anchor="end" fill="#64748b" font-size="10.5">int</text>
+<rect x="1778" y="629" width="22" height="14" rx="3" fill="#f3e8ff" stroke="#9333ea" stroke-width="0.8"/>
+<text x="1789" y="639.5" text-anchor="middle" fill="#6b21a8" font-size="9" font-weight="700">UK</text>
+<text x="1806" y="640" fill="#0f172a" font-size="11.5" font-weight="500">barcode_copy_id<tspan fill="#dc2626">*</tspan></text>
+<text x="2122" y="640" text-anchor="end" fill="#64748b" font-size="10.5">varchar(50)</text>
+<rect x="1771" y="646" width="358" height="20" fill="#f8fafc"/>
+<text x="1806" y="660" fill="#0f172a" font-size="11.5" font-weight="500">rack_no<tspan fill="#dc2626">*</tspan></text>
+<text x="2122" y="660" text-anchor="end" fill="#64748b" font-size="10.5">varchar(30)</text>
+<text x="1806" y="680" fill="#0f172a" font-size="11.5" font-weight="500">shelf_no<tspan fill="#dc2626">*</tspan></text>
+<text x="2122" y="680" text-anchor="end" fill="#64748b" font-size="10.5">varchar(30)</text>
+<rect x="1771" y="686" width="358" height="20" fill="#f8fafc"/>
+<text x="1806" y="700" fill="#0f172a" font-size="11.5" font-weight="500">condition_status<tspan fill="#dc2626"></tspan></text>
+<text x="2122" y="700" text-anchor="end" fill="#64748b" font-size="10.5">enum(&#x27;new&#x27;,&#x27;good&#x27;,&#x27;f..</text>
+<text x="1806" y="720" fill="#0f172a" font-size="11.5" font-weight="500">status<tspan fill="#dc2626">*</tspan></text>
+<text x="2122" y="720" text-anchor="end" fill="#64748b" font-size="10.5">enum(&#x27;available&#x27;,&#x27;is..</text>
+<rect x="1771" y="726" width="358" height="20" fill="#f8fafc"/>
+<rect x="1778" y="729" width="22" height="14" rx="3" fill="#f3e8ff" stroke="#9333ea" stroke-width="0.8"/>
+<text x="1789" y="739.5" text-anchor="middle" fill="#6b21a8" font-size="9" font-weight="700">UK</text>
+<text x="1806" y="740" fill="#0f172a" font-size="11.5" font-weight="500">qr_token<tspan fill="#dc2626">*</tspan></text>
+<text x="2122" y="740" text-anchor="end" fill="#64748b" font-size="10.5">varchar(64)</text>
+<text x="1806" y="760" fill="#0f172a" font-size="11.5" font-weight="500">added_at<tspan fill="#dc2626"></tspan></text>
+<text x="2122" y="760" text-anchor="end" fill="#64748b" font-size="10.5">timestamp</text>
+<rect x="1770" y="824" width="360" height="124" rx="8" fill="#ffffff" stroke="#86efac" stroke-width="1.5" filter="url(#shadow)"/>
+<rect x="1770" y="824" width="360" height="34" rx="8" fill="#14532d"/>
+<rect x="1770" y="850" width="360" height="8" fill="#14532d"/>
+<text x="1782" y="846" fill="#ffffff" font-size="13.5" font-weight="700">book_authors</text>
+<text x="2120" y="845" text-anchor="end" fill="#cbd5e1" font-size="10">4 cols</text>
+<rect x="1771" y="858" width="358" height="20" fill="#fffbeb"/>
+<rect x="1778" y="861" width="22" height="14" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="0.8"/>
+<text x="1789" y="871.5" text-anchor="middle" fill="#92400e" font-size="9" font-weight="700">PK</text>
+<text x="1806" y="872" fill="#92400e" font-size="11.5" font-weight="700">id<tspan fill="#dc2626">*</tspan></text>
+<text x="2122" y="872" text-anchor="end" fill="#64748b" font-size="10.5">int</text>
+<rect x="1771" y="878" width="358" height="20" fill="#f8fafc"/>
+<rect x="1771" y="878" width="358" height="20" fill="#eff6ff"/>
+<rect x="1778" y="881" width="22" height="14" rx="3" fill="#dbeafe" stroke="#2563eb" stroke-width="0.8"/>
+<text x="1789" y="891.5" text-anchor="middle" fill="#1e40af" font-size="9" font-weight="700">FK</text>
+<text x="1806" y="892" fill="#1e40af" font-size="11.5" font-weight="700">book_id<tspan fill="#dc2626">*</tspan></text>
+<text x="2122" y="892" text-anchor="end" fill="#64748b" font-size="10.5">int</text>
+<text x="1806" y="912" fill="#0f172a" font-size="11.5" font-weight="500">author_name<tspan fill="#dc2626">*</tspan></text>
+<text x="2122" y="912" text-anchor="end" fill="#64748b" font-size="10.5">varchar(150)</text>
+<rect x="1771" y="918" width="358" height="20" fill="#f8fafc"/>
+<text x="1806" y="932" fill="#0f172a" font-size="11.5" font-weight="500">is_primary<tspan fill="#dc2626"></tspan></text>
+<text x="2122" y="932" text-anchor="end" fill="#64748b" font-size="10.5">tinyint(1)</text>
+<rect x="1770" y="996" width="360" height="184" rx="8" fill="#ffffff" stroke="#d8b4fe" stroke-width="1.5" filter="url(#shadow)"/>
+<rect x="1770" y="996" width="360" height="34" rx="8" fill="#581c87"/>
+<rect x="1770" y="1022" width="360" height="8" fill="#581c87"/>
+<text x="1782" y="1018" fill="#ffffff" font-size="13.5" font-weight="700">study_path_books</text>
+<text x="2120" y="1017" text-anchor="end" fill="#cbd5e1" font-size="10">7 cols</text>
+<rect x="1771" y="1030" width="358" height="20" fill="#fffbeb"/>
+<rect x="1778" y="1033" width="22" height="14" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="0.8"/>
+<text x="1789" y="1043.5" text-anchor="middle" fill="#92400e" font-size="9" font-weight="700">PK</text>
+<text x="1806" y="1044" fill="#92400e" font-size="11.5" font-weight="700">id<tspan fill="#dc2626">*</tspan></text>
+<text x="2122" y="1044" text-anchor="end" fill="#64748b" font-size="10.5">int</text>
+<rect x="1771" y="1050" width="358" height="20" fill="#f8fafc"/>
+<rect x="1771" y="1050" width="358" height="20" fill="#eff6ff"/>
+<rect x="1778" y="1053" width="22" height="14" rx="3" fill="#dbeafe" stroke="#2563eb" stroke-width="0.8"/>
+<text x="1789" y="1063.5" text-anchor="middle" fill="#1e40af" font-size="9" font-weight="700">FK</text>
+<text x="1806" y="1064" fill="#1e40af" font-size="11.5" font-weight="700">study_path_id<tspan fill="#dc2626">*</tspan></text>
+<text x="2122" y="1064" text-anchor="end" fill="#64748b" font-size="10.5">int</text>
+<rect x="1771" y="1070" width="358" height="20" fill="#eff6ff"/>
+<rect x="1778" y="1073" width="22" height="14" rx="3" fill="#dbeafe" stroke="#2563eb" stroke-width="0.8"/>
+<text x="1789" y="1083.5" text-anchor="middle" fill="#1e40af" font-size="9" font-weight="700">FK</text>
+<text x="1806" y="1084" fill="#1e40af" font-size="11.5" font-weight="700">book_id<tspan fill="#dc2626">*</tspan></text>
+<text x="2122" y="1084" text-anchor="end" fill="#64748b" font-size="10.5">int</text>
+<rect x="1771" y="1090" width="358" height="20" fill="#f8fafc"/>
+<text x="1806" y="1104" fill="#0f172a" font-size="11.5" font-weight="500">level<tspan fill="#dc2626">*</tspan></text>
+<text x="2122" y="1104" text-anchor="end" fill="#64748b" font-size="10.5">enum(&#x27;beginner&#x27;,&#x27;int..</text>
+<text x="1806" y="1124" fill="#0f172a" font-size="11.5" font-weight="500">step_number<tspan fill="#dc2626">*</tspan></text>
+<text x="2122" y="1124" text-anchor="end" fill="#64748b" font-size="10.5">int</text>
+<rect x="1771" y="1130" width="358" height="20" fill="#f8fafc"/>
+<text x="1806" y="1144" fill="#0f172a" font-size="11.5" font-weight="500">key_topics<tspan fill="#dc2626">*</tspan></text>
+<text x="2122" y="1144" text-anchor="end" fill="#64748b" font-size="10.5">varchar(255)</text>
+<text x="1806" y="1164" fill="#0f172a" font-size="11.5" font-weight="500">recommended_duration_days<tspan fill="#dc2626">*</tspan></text>
+<text x="2122" y="1164" text-anchor="end" fill="#64748b" font-size="10.5">int</text>
+<rect x="2350" y="140" width="380" height="164" rx="8" fill="#ffffff" stroke="#86efac" stroke-width="1.5" filter="url(#shadow)"/>
+<rect x="2350" y="140" width="380" height="34" rx="8" fill="#14532d"/>
+<rect x="2350" y="166" width="380" height="8" fill="#14532d"/>
+<text x="2362" y="162" fill="#ffffff" font-size="13.5" font-weight="700">book_categories</text>
+<text x="2720" y="161" text-anchor="end" fill="#cbd5e1" font-size="10">6 cols</text>
+<rect x="2351" y="174" width="378" height="20" fill="#fffbeb"/>
+<rect x="2358" y="177" width="22" height="14" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="0.8"/>
+<text x="2369" y="187.5" text-anchor="middle" fill="#92400e" font-size="9" font-weight="700">PK</text>
+<text x="2386" y="188" fill="#92400e" font-size="11.5" font-weight="700">id<tspan fill="#dc2626">*</tspan></text>
+<text x="2722" y="188" text-anchor="end" fill="#64748b" font-size="10.5">int</text>
+<rect x="2351" y="194" width="378" height="20" fill="#f8fafc"/>
+<rect x="2358" y="197" width="22" height="14" rx="3" fill="#f3e8ff" stroke="#9333ea" stroke-width="0.8"/>
+<text x="2369" y="207.5" text-anchor="middle" fill="#6b21a8" font-size="9" font-weight="700">UK</text>
+<text x="2386" y="208" fill="#0f172a" font-size="11.5" font-weight="500">name<tspan fill="#dc2626">*</tspan></text>
+<text x="2722" y="208" text-anchor="end" fill="#64748b" font-size="10.5">varchar(100)</text>
+<rect x="2358" y="217" width="22" height="14" rx="3" fill="#f3e8ff" stroke="#9333ea" stroke-width="0.8"/>
+<text x="2369" y="227.5" text-anchor="middle" fill="#6b21a8" font-size="9" font-weight="700">UK</text>
+<text x="2386" y="228" fill="#0f172a" font-size="11.5" font-weight="500">slug<tspan fill="#dc2626">*</tspan></text>
+<text x="2722" y="228" text-anchor="end" fill="#64748b" font-size="10.5">varchar(100)</text>
+<rect x="2351" y="234" width="378" height="20" fill="#f8fafc"/>
+<text x="2386" y="248" fill="#0f172a" font-size="11.5" font-weight="500">description<tspan fill="#dc2626"></tspan></text>
+<text x="2722" y="248" text-anchor="end" fill="#64748b" font-size="10.5">text</text>
+<text x="2386" y="268" fill="#0f172a" font-size="11.5" font-weight="500">icon<tspan fill="#dc2626"></tspan></text>
+<text x="2722" y="268" text-anchor="end" fill="#64748b" font-size="10.5">varchar(50)</text>
+<rect x="2351" y="274" width="378" height="20" fill="#f8fafc"/>
+<text x="2386" y="288" fill="#0f172a" font-size="11.5" font-weight="500">created_at<tspan fill="#dc2626"></tspan></text>
+<text x="2722" y="288" text-anchor="end" fill="#64748b" font-size="10.5">timestamp</text>
+<rect x="2350" y="359" width="380" height="264" rx="8" fill="#ffffff" stroke="#86efac" stroke-width="1.5" filter="url(#shadow)"/>
+<rect x="2350" y="359" width="380" height="34" rx="8" fill="#14532d"/>
+<rect x="2350" y="385" width="380" height="8" fill="#14532d"/>
+<text x="2362" y="381" fill="#ffffff" font-size="13.5" font-weight="700">digital_resources</text>
+<text x="2720" y="380" text-anchor="end" fill="#cbd5e1" font-size="10">11 cols</text>
+<rect x="2351" y="393" width="378" height="20" fill="#fffbeb"/>
+<rect x="2358" y="396" width="22" height="14" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="0.8"/>
+<text x="2369" y="406.5" text-anchor="middle" fill="#92400e" font-size="9" font-weight="700">PK</text>
+<text x="2386" y="407" fill="#92400e" font-size="11.5" font-weight="700">id<tspan fill="#dc2626">*</tspan></text>
+<text x="2722" y="407" text-anchor="end" fill="#64748b" font-size="10.5">int</text>
+<rect x="2351" y="413" width="378" height="20" fill="#f8fafc"/>
+<text x="2386" y="427" fill="#0f172a" font-size="11.5" font-weight="500">title<tspan fill="#dc2626">*</tspan></text>
+<text x="2722" y="427" text-anchor="end" fill="#64748b" font-size="10.5">varchar(200)</text>
+<rect x="2351" y="433" width="378" height="20" fill="#eff6ff"/>
+<rect x="2358" y="436" width="22" height="14" rx="3" fill="#dbeafe" stroke="#2563eb" stroke-width="0.8"/>
+<text x="2369" y="446.5" text-anchor="middle" fill="#1e40af" font-size="9" font-weight="700">FK</text>
+<text x="2386" y="447" fill="#1e40af" font-size="11.5" font-weight="700">category_id<tspan fill="#dc2626">*</tspan></text>
+<text x="2722" y="447" text-anchor="end" fill="#64748b" font-size="10.5">int</text>
+<rect x="2351" y="453" width="378" height="20" fill="#f8fafc"/>
+<text x="2386" y="467" fill="#0f172a" font-size="11.5" font-weight="500">subject<tspan fill="#dc2626">*</tspan></text>
+<text x="2722" y="467" text-anchor="end" fill="#64748b" font-size="10.5">varchar(100)</text>
+<text x="2386" y="487" fill="#0f172a" font-size="11.5" font-weight="500">description<tspan fill="#dc2626"></tspan></text>
+<text x="2722" y="487" text-anchor="end" fill="#64748b" font-size="10.5">text</text>
+<rect x="2351" y="493" width="378" height="20" fill="#f8fafc"/>
+<text x="2386" y="507" fill="#0f172a" font-size="11.5" font-weight="500">file_path<tspan fill="#dc2626">*</tspan></text>
+<text x="2722" y="507" text-anchor="end" fill="#64748b" font-size="10.5">varchar(255)</text>
+<text x="2386" y="527" fill="#0f172a" font-size="11.5" font-weight="500">file_size<tspan fill="#dc2626">*</tspan></text>
+<text x="2722" y="527" text-anchor="end" fill="#64748b" font-size="10.5">int</text>
+<rect x="2351" y="533" width="378" height="20" fill="#f8fafc"/>
+<text x="2386" y="547" fill="#0f172a" font-size="11.5" font-weight="500">file_type<tspan fill="#dc2626">*</tspan></text>
+<text x="2722" y="547" text-anchor="end" fill="#64748b" font-size="10.5">varchar(50)</text>
+<rect x="2351" y="553" width="378" height="20" fill="#eff6ff"/>
+<rect x="2358" y="556" width="22" height="14" rx="3" fill="#dbeafe" stroke="#2563eb" stroke-width="0.8"/>
+<text x="2369" y="566.5" text-anchor="middle" fill="#1e40af" font-size="9" font-weight="700">FK</text>
+<text x="2386" y="567" fill="#1e40af" font-size="11.5" font-weight="700">uploaded_by<tspan fill="#dc2626">*</tspan></text>
+<text x="2722" y="567" text-anchor="end" fill="#64748b" font-size="10.5">int</text>
+<rect x="2351" y="573" width="378" height="20" fill="#f8fafc"/>
+<text x="2386" y="587" fill="#0f172a" font-size="11.5" font-weight="500">download_count<tspan fill="#dc2626">*</tspan></text>
+<text x="2722" y="587" text-anchor="end" fill="#64748b" font-size="10.5">int</text>
+<text x="2386" y="607" fill="#0f172a" font-size="11.5" font-weight="500">created_at<tspan fill="#dc2626"></tspan></text>
+<text x="2722" y="607" text-anchor="end" fill="#64748b" font-size="10.5">timestamp</text>
+<rect x="2350" y="678" width="380" height="224" rx="8" fill="#ffffff" stroke="#d8b4fe" stroke-width="1.5" filter="url(#shadow)"/>
+<rect x="2350" y="678" width="380" height="34" rx="8" fill="#581c87"/>
+<rect x="2350" y="704" width="380" height="8" fill="#581c87"/>
+<text x="2362" y="700" fill="#ffffff" font-size="13.5" font-weight="700">study_paths</text>
+<text x="2720" y="699" text-anchor="end" fill="#cbd5e1" font-size="10">9 cols</text>
+<rect x="2351" y="712" width="378" height="20" fill="#fffbeb"/>
+<rect x="2358" y="715" width="22" height="14" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="0.8"/>
+<text x="2369" y="725.5" text-anchor="middle" fill="#92400e" font-size="9" font-weight="700">PK</text>
+<text x="2386" y="726" fill="#92400e" font-size="11.5" font-weight="700">id<tspan fill="#dc2626">*</tspan></text>
+<text x="2722" y="726" text-anchor="end" fill="#64748b" font-size="10.5">int</text>
+<rect x="2351" y="732" width="378" height="20" fill="#f8fafc"/>
+<text x="2386" y="746" fill="#0f172a" font-size="11.5" font-weight="500">title<tspan fill="#dc2626">*</tspan></text>
+<text x="2722" y="746" text-anchor="end" fill="#64748b" font-size="10.5">varchar(150)</text>
+<rect x="2358" y="755" width="22" height="14" rx="3" fill="#f3e8ff" stroke="#9333ea" stroke-width="0.8"/>
+<text x="2369" y="765.5" text-anchor="middle" fill="#6b21a8" font-size="9" font-weight="700">UK</text>
+<text x="2386" y="766" fill="#0f172a" font-size="11.5" font-weight="500">slug<tspan fill="#dc2626">*</tspan></text>
+<text x="2722" y="766" text-anchor="end" fill="#64748b" font-size="10.5">varchar(150)</text>
+<rect x="2351" y="772" width="378" height="20" fill="#f8fafc"/>
+<text x="2386" y="786" fill="#0f172a" font-size="11.5" font-weight="500">domain<tspan fill="#dc2626">*</tspan></text>
+<text x="2722" y="786" text-anchor="end" fill="#64748b" font-size="10.5">varchar(100)</text>
+<text x="2386" y="806" fill="#0f172a" font-size="11.5" font-weight="500">description<tspan fill="#dc2626">*</tspan></text>
+<text x="2722" y="806" text-anchor="end" fill="#64748b" font-size="10.5">text</text>
+<rect x="2351" y="812" width="378" height="20" fill="#f8fafc"/>
+<text x="2386" y="826" fill="#0f172a" font-size="11.5" font-weight="500">icon<tspan fill="#dc2626"></tspan></text>
+<text x="2722" y="826" text-anchor="end" fill="#64748b" font-size="10.5">varchar(50)</text>
+<text x="2386" y="846" fill="#0f172a" font-size="11.5" font-weight="500">badge_name<tspan fill="#dc2626"></tspan></text>
+<text x="2722" y="846" text-anchor="end" fill="#64748b" font-size="10.5">varchar(100)</text>
+<rect x="2351" y="852" width="378" height="20" fill="#f8fafc"/>
+<text x="2386" y="866" fill="#0f172a" font-size="11.5" font-weight="500">is_published<tspan fill="#dc2626">*</tspan></text>
+<text x="2722" y="866" text-anchor="end" fill="#64748b" font-size="10.5">tinyint(1)</text>
+<text x="2386" y="886" fill="#0f172a" font-size="11.5" font-weight="500">created_at<tspan fill="#dc2626"></tspan></text>
+<text x="2722" y="886" text-anchor="end" fill="#64748b" font-size="10.5">timestamp</text>
+</svg>

@@ -1,0 +1,278 @@
+%% LIBRIX Smart Library Platform - Complete Entity Relationship Diagram
+%% Source of truth: Live MySQL 8.0.46 Database `Library` (24 tables, 35 foreign keys)
+erDiagram
+    users |o--o{ activity_logs : "user_id (fk_log_user)"
+    books ||--o{ book_authors : "book_id (fk_author_book)"
+    books ||--o{ book_copies : "book_id (fk_copy_book)"
+    books ||--o{ book_reviews : "book_id (fk_rev_book)"
+    users ||--o{ book_reviews : "user_id (fk_rev_user)"
+    book_categories ||--o{ books : "category_id (fk_book_category)"
+    users |o--o{ catalog_searches : "user_id (fk_search_user)"
+    book_categories ||--o{ digital_resources : "category_id (fk_dr_category)"
+    users ||--o{ digital_resources : "uploaded_by (fk_dr_uploader)"
+    loans ||--o| fines : "loan_id (fk_fine_loan)"
+    users ||--o{ fines : "user_id (fk_fine_user)"
+    users ||--o| librarians : "user_id (fk_librarian_user)"
+    books ||--o{ loans : "book_id (fk_loan_book)"
+    book_copies ||--o{ loans : "copy_id (fk_loan_copy)"
+    users ||--o{ loans : "issued_by (fk_loan_issuer)"
+    users |o--o{ loans : "returned_to (fk_loan_receiver)"
+    users ||--o{ loans : "user_id (fk_loan_user)"
+    users ||--o{ notifications : "user_id (fk_notif_user)"
+    users ||--o{ payments : "collected_by (fk_pay_collector)"
+    fines ||--o{ payments : "fine_id (fk_pay_fine)"
+    users ||--o{ payments : "user_id (fk_pay_user)"
+    books ||--o{ reading_list_items : "book_id (fk_item_book)"
+    reading_lists ||--o{ reading_list_items : "list_id (fk_item_list)"
+    users ||--o{ reading_lists : "user_id (fk_list_user)"
+    books ||--o{ reading_progress : "book_id (fk_rp_book)"
+    study_paths ||--o{ reading_progress : "study_path_id (fk_rp_path)"
+    users ||--o{ reading_progress : "user_id (fk_rp_user)"
+    books ||--o{ reservations : "book_id (fk_res_book)"
+    book_copies |o--o{ reservations : "reserved_copy_id (fk_res_copy)"
+    users ||--o{ reservations : "user_id (fk_res_user)"
+    reading_room_seats ||--o{ seat_reservations : "seat_id (fk_seat_res)"
+    users ||--o{ seat_reservations : "user_id (fk_seat_user)"
+    users ||--o| students : "user_id (fk_student_user)"
+    books ||--o{ study_path_books : "book_id (fk_spb_book)"
+    study_paths ||--o{ study_path_books : "study_path_id (fk_spb_path)"
+
+    activity_logs {
+        int id PK "NOT NULL"
+        int user_id FK
+        varchar(100) action "NOT NULL"
+        varchar(50) module "NOT NULL"
+        text details
+        varchar(45) ip_address
+        timestamp created_at
+    }
+    book_authors {
+        int id PK "NOT NULL"
+        int book_id FK "NOT NULL"
+        varchar(150) author_name "NOT NULL"
+        tinyint(1) is_primary
+    }
+    book_categories {
+        int id PK "NOT NULL"
+        varchar(100) name UK "NOT NULL"
+        varchar(100) slug UK "NOT NULL"
+        text description
+        varchar(50) icon
+        timestamp created_at
+    }
+    book_copies {
+        int id PK "NOT NULL"
+        int book_id FK "NOT NULL"
+        varchar(50) barcode_copy_id UK "NOT NULL"
+        varchar(30) rack_no "NOT NULL"
+        varchar(30) shelf_no "NOT NULL"
+        enum(new,good,fair,damaged,l.. condition_status
+        enum(available,issued,reserv.. status "NOT NULL"
+        varchar(64) qr_token UK "NOT NULL"
+        timestamp added_at
+    }
+    book_reviews {
+        int id PK "NOT NULL"
+        int book_id FK "NOT NULL"
+        int user_id FK "NOT NULL"
+        int rating "NOT NULL"
+        text review_text
+        timestamp created_at
+    }
+    books {
+        int id PK "NOT NULL"
+        varchar(25) isbn UK "NOT NULL"
+        varchar(255) title "NOT NULL"
+        varchar(255) subtitle
+        int category_id FK "NOT NULL"
+        varchar(150) publisher
+        int publication_year
+        varchar(50) edition
+        varchar(50) language
+        int pages
+        text description
+        varchar(255) cover_image
+        int total_copies "NOT NULL"
+        int available_copies "NOT NULL"
+        timestamp created_at
+        timestamp updated_at
+    }
+    catalog_searches {
+        int id PK "NOT NULL"
+        int user_id FK
+        varchar(255) search_query "NOT NULL"
+        int result_count "NOT NULL"
+        timestamp searched_at
+    }
+    digital_resources {
+        int id PK "NOT NULL"
+        varchar(200) title "NOT NULL"
+        int category_id FK "NOT NULL"
+        varchar(100) subject "NOT NULL"
+        text description
+        varchar(255) file_path "NOT NULL"
+        int file_size "NOT NULL"
+        varchar(50) file_type "NOT NULL"
+        int uploaded_by FK "NOT NULL"
+        int download_count "NOT NULL"
+        timestamp created_at
+    }
+    fines {
+        int id PK "NOT NULL"
+        int loan_id FK,UK "NOT NULL"
+        int user_id FK "NOT NULL"
+        int days_overdue "NOT NULL"
+        decimal(10,2) amount "NOT NULL"
+        enum(unpaid,paid,waived) status "NOT NULL"
+        timestamp created_at
+        timestamp updated_at
+    }
+    librarians {
+        int id PK "NOT NULL"
+        int user_id FK,UK "NOT NULL"
+        varchar(50) employee_code UK "NOT NULL"
+        varchar(100) designation "NOT NULL"
+    }
+    library_settings {
+        int id PK "NOT NULL"
+        varchar(100) setting_key UK "NOT NULL"
+        text setting_value "NOT NULL"
+        varchar(50) setting_group "NOT NULL"
+        varchar(255) description
+        timestamp updated_at
+    }
+    loans {
+        int id PK "NOT NULL"
+        varchar(50) loan_code UK "NOT NULL"
+        int copy_id FK "NOT NULL"
+        int book_id FK "NOT NULL"
+        int user_id FK "NOT NULL"
+        int issued_by FK "NOT NULL"
+        datetime issue_date "NOT NULL"
+        datetime due_date "NOT NULL"
+        datetime return_date
+        int returned_to FK
+        enum(active,returned,overdue.. status "NOT NULL"
+        int renew_count "NOT NULL"
+        int max_renews "NOT NULL"
+        timestamp created_at
+        timestamp updated_at
+    }
+    notifications {
+        int id PK "NOT NULL"
+        int user_id FK "NOT NULL"
+        varchar(200) title "NOT NULL"
+        text message "NOT NULL"
+        enum(due_reminder,overdue,re.. type "NOT NULL"
+        tinyint(1) is_read "NOT NULL"
+        varchar(255) link
+        timestamp created_at
+    }
+    payments {
+        int id PK "NOT NULL"
+        varchar(50) receipt_no UK "NOT NULL"
+        int fine_id FK "NOT NULL"
+        int user_id FK "NOT NULL"
+        decimal(10,2) amount_paid "NOT NULL"
+        enum(cash,card,online,upi) payment_method "NOT NULL"
+        int collected_by FK "NOT NULL"
+        datetime payment_date "NOT NULL"
+    }
+    reading_list_items {
+        int id PK "NOT NULL"
+        int list_id FK,UK "NOT NULL"
+        int book_id FK,UK "NOT NULL"
+        timestamp added_at
+    }
+    reading_lists {
+        int id PK "NOT NULL"
+        int user_id FK "NOT NULL"
+        varchar(150) title "NOT NULL"
+        varchar(255) description
+        tinyint(1) is_public "NOT NULL"
+        timestamp created_at
+    }
+    reading_progress {
+        int id PK "NOT NULL"
+        int user_id FK,UK "NOT NULL"
+        int study_path_id FK,UK "NOT NULL"
+        int book_id FK,UK "NOT NULL"
+        enum(enrolled,reading,comple.. status "NOT NULL"
+        text notes
+        datetime completed_at
+        timestamp updated_at
+    }
+    reading_room_seats {
+        int id PK "NOT NULL"
+        varchar(20) seat_number UK "NOT NULL"
+        enum(Quiet_Zone,Collaborativ.. room_section "NOT NULL"
+        tinyint(1) has_power_socket "NOT NULL"
+        tinyint(1) has_lan "NOT NULL"
+        tinyint(1) is_active "NOT NULL"
+    }
+    reservations {
+        int id PK "NOT NULL"
+        int book_id FK "NOT NULL"
+        int user_id FK "NOT NULL"
+        int reserved_copy_id FK
+        datetime reservation_date "NOT NULL"
+        int queue_position "NOT NULL"
+        enum(pending,ready_for_picku.. status "NOT NULL"
+        datetime notified_at
+        datetime pickup_deadline
+        timestamp created_at
+    }
+    seat_reservations {
+        int id PK "NOT NULL"
+        varchar(50) reservation_code UK "NOT NULL"
+        int seat_id FK "NOT NULL"
+        int user_id FK "NOT NULL"
+        date booking_date "NOT NULL"
+        time time_slot_start "NOT NULL"
+        time time_slot_end "NOT NULL"
+        enum(confirmed,checked_in,co.. status "NOT NULL"
+        datetime check_in_time
+        timestamp created_at
+    }
+    students {
+        int id PK "NOT NULL"
+        int user_id FK,UK "NOT NULL"
+        varchar(50) admission_no UK "NOT NULL"
+        varchar(100) department "NOT NULL"
+        int semester "NOT NULL"
+        int max_borrow_limit "NOT NULL"
+        varchar(64) qr_token UK "NOT NULL"
+    }
+    study_path_books {
+        int id PK "NOT NULL"
+        int study_path_id FK,UK "NOT NULL"
+        int book_id FK,UK "NOT NULL"
+        enum(beginner,intermediate,a.. level "NOT NULL"
+        int step_number "NOT NULL"
+        varchar(255) key_topics "NOT NULL"
+        int recommended_duration_days "NOT NULL"
+    }
+    study_paths {
+        int id PK "NOT NULL"
+        varchar(150) title "NOT NULL"
+        varchar(150) slug UK "NOT NULL"
+        varchar(100) domain "NOT NULL"
+        text description "NOT NULL"
+        varchar(50) icon
+        varchar(100) badge_name
+        tinyint(1) is_published "NOT NULL"
+        timestamp created_at
+    }
+    users {
+        int id PK "NOT NULL"
+        varchar(50) user_code UK "NOT NULL"
+        varchar(120) name "NOT NULL"
+        varchar(120) email UK "NOT NULL"
+        varchar(255) password_hash "NOT NULL"
+        enum(admin,librarian,student.. role "NOT NULL"
+        varchar(255) avatar
+        varchar(25) phone
+        enum(active,inactive,suspend.. status "NOT NULL"
+        timestamp created_at
+        timestamp updated_at
+    }
